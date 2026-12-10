@@ -4,6 +4,8 @@
 
 These exercises build understanding of Python's type system. You'll identify types, understand why types matter, convert between them, and choose appropriate types for problems.
 
+Use the [player record walkthrough](01-data-types-lecture.md#worked-lesson) for type choice and missing values. See [Examples 16, 17, 20, and 23](02-data-types-examples.py) for truthiness, conversion chains, `None`, and `isinstance()`.
+
 ---
 
 ## Exercise 1: Identify the Type
@@ -89,8 +91,8 @@ Testing truthiness:
 1 → True (Truthy: non-zero)
 "" → False (Falsy: empty string)
 "text" → True (Truthy: non-empty)
-
-Pattern: Empty and zero are False, rest are True
+None → False (Falsy: missing value)
+False → False (Falsy: Boolean false)
 ```
 
 **Concepts:** Boolean conversion, truthiness rules
@@ -100,14 +102,15 @@ Pattern: Empty and zero are False, rest are True
 ## Exercise 5: Type Mismatch - Understanding Errors
 
 **Write a program that:**
-- Shows operations that work (same type)
-- Shows operations that fail (different types)
-- Suggests solutions with conversion
+- Runs `5 + 3` and `5 + 3.0` and displays each result and its type
+- Tries `"5" + 3` separately and reads the `TypeError`
+- Converts `"5"` explicitly and reruns the addition
 
 **Example:**
 ```
 VALID:
 5 + 3 = 8 ✓ (int + int)
+5 + 3.0 = 8.0 ✓ (int + float)
 
 INVALID:
 "5" + 3 = Error ✗ (str + int)
@@ -131,11 +134,11 @@ Age: 25
 Best type: int
 Reason: whole number, no decimals
 
-Price: $19.99
+Temperature: 19.99°C
 Best type: float
-Reason: has decimal places
+Reason: an approximate measurement with a fractional part
 
-Is student: true
+Is student: True
 Best type: bool
 Reason: yes/no value
 ```
@@ -147,21 +150,23 @@ Reason: yes/no value
 ## Exercise 7: Type Checking with isinstance()
 
 **Write a program that:**
-- Checks if values are specific types
-- Uses isinstance() instead of type()
-- Demonstrates both methods
+- Checks the exact type with `type(value) is int`
+- Checks the type and its subclasses with `isinstance(value, int)`
+- Compares the answers for `42` and `True`
 
 **Example:**
 ```
 value = 42
 
 Using type():
-type(value) == int → True
+type(value) is int → True
 
 Using isinstance():
 isinstance(value, int) → True
 
-(isinstance is preferred)
+value = True
+type(value) is int → False
+isinstance(value, int) → True
 ```
 
 **Concepts:** isinstance(), type checking
@@ -170,10 +175,7 @@ isinstance(value, int) → True
 
 ## Exercise 8: Conversion and Validation
 
-**Write a program that:**
-- Attempts to convert user input
-- Handles conversion failures gracefully
-- Suggests what went wrong
+Read text with `input()`, call `int()`, and display the result and its type when the conversion works. In a separate run, try `abc` and identify the exception. Use the `try` and `except ValueError` pattern from [Type Conversion](../Topic-06-type-conversion/01-type-conversion-lecture.md#worked-lesson) to add the friendly error path shown here.
 
 **Example:**
 ```
@@ -228,7 +230,7 @@ price_text = "19.99" (str)
 price = 19.99 (float)
 ↓ * 3 (quantity)
 total = 59.97 (float)
-↓ str() + formatting
+↓ f-string with .2f
 display = "$59.97" (str)
 ↓ print()
 Output: $59.97
@@ -241,13 +243,13 @@ Output: $59.97
 ## Challenge Exercises (Optional)
 
 ### Challenge 1: Type Converter
-Build a program that converts between any basic types with proper error handling.
+After [Type Conversion](../Topic-06-type-conversion/01-type-conversion-lecture.md), accept text and a target type of `int` or `float`. Report conversion failures with the original input. Try `"42.5"` with both targets.
 
 ### Challenge 2: Type Statistics
-Analyze a list of values and report how many of each type.
+After [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md) and [Dictionaries](../Topic-14-dictionaries/01-dictionaries-lecture.md#worked-lesson), count the exact types in `[1, True, "1", None, 2]`. The count for `int` should be `2` and the other types should each count once.
 
 ### Challenge 3: Smart Conversion
-Automatically detect whether a string represents an int, float, or text.
+Try `int()` first, then `float()`, then keep the original text if both conversions fail. Follow the conversion handling in [Topic 6](../Topic-06-type-conversion/01-type-conversion-lecture.md#worked-lesson) and check `"42"`, `"42.5"`, and `"apple"`.
 
 ### Challenge 4: Type Safety Checker
 Review code and identify potential type errors before running.

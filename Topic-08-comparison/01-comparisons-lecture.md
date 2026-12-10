@@ -1,5 +1,52 @@
 # Topic 8: Comparisons - Lecture Content
 
+## Worked lesson
+
+### Turn shipping rules into comparisons
+
+A parcel qualifies for a small locker if its weight is above zero and at most five kilograms. Translate each boundary directly. Separately, check whether the pickup code matches after trimming whitespace and normalizing case.
+
+```python
+weight_kg = 5.0
+typed_code = "  bx-004  "
+expected_code = "BX-004"
+
+fits_locker = 0 < weight_kg <= 5
+code_matches = typed_code.strip().upper() == expected_code
+
+print(fits_locker)   # True
+print(code_matches)  # True
+```
+
+| `weight_kg` | `0 < weight_kg` | `0 < weight_kg <= 5` |
+| --- | --- | --- |
+| `-0.1` | `False` | `False` |
+| `0` | `False` | `False` |
+| `0.01` | `True` | `True` |
+| `5.0` | `True` | `True` |
+| `5.01` | `True` | `False` |
+
+In `lower < value <= upper`, Python evaluates `value` once. It skips the upper comparison if the lower comparison is false. The chain asks an ordered range question. Text ordering is lexicographic, so `"10" < "2"` is true because the first character `"1"` comes before `"2"`. Convert numeric text before checking a numeric range.
+
+### Compare contents, identity, and missing values
+
+```python
+first = ["BX-004"]
+second = ["BX-004"]
+alias = first
+
+print(first == second)  # True
+print(first is second)  # False
+print(first is alias)   # True
+
+recorded_weight = 0
+print(recorded_weight is None)  # False
+```
+
+Each list literal creates its own list. Equality compares their contents, and identity checks whether two references point to the same object. The last line checks for the specific singleton `None`, which lets the program distinguish a missing measurement from a recorded zero.
+
+**Check your understanding.** A policy says “from 18 up to, but excluding, 65.” Write the comparison and predict the outcomes for ages 17, 18, 64, and 65. With `18 <= age < 65`, the results are false, true, true, and false. Apply this boundary check to [the range validation exercise](03-comparisons-exercises.md#exercise-7-range-validation).
+
 ## Lecture 1: What Are Comparisons? (The Foundation)
 
 ### Opening Question
@@ -306,21 +353,9 @@ if value == None:       # Works but not Pythonic
 
 Why? Because None is a singleton (only one None exists in Python).
 
-### The "is" Pitfall: Small Integer Caching
+### Identity and immutable values
 
-Python caches small integers for efficiency:
-
-```python
-a = 5
-b = 5
-a is b      # Usually True (same cached object)
-
-a = 257
-b = 257
-a is b      # Usually False (large integers not cached)
-```
-
-This is why you shouldn't use `is` to compare integers. It's unreliable.
+Python implementations may reuse immutable objects such as integers or strings. Two separately written literals can refer to the same object, depending on the implementation and where the code is compiled. Use `==` to compare the values of numbers or text. Use `is` when the identity of the object is the question.
 
 ---
 

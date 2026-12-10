@@ -161,7 +161,7 @@ print()
 # ============================================================================
 # EXAMPLE 9: Tuple as Dictionary Key
 # ============================================================================
-# Use immutable tuples as keys
+# A tuple of coordinates is hashable because each coordinate is hashable.
 
 print("Example 9: Tuples as Dictionary Keys")
 print("-" * 50)
@@ -362,8 +362,8 @@ print(f"List with duplicates: {items}")
 unique = set(items)
 print(f"As set (no duplicates): {unique}")
 
-unique_list = list(unique)
-print(f"Back to list: {unique_list}")
+unique_list = sorted(unique)
+print(f"Sorted unique list: {unique_list}")
 print()
 
 # ============================================================================

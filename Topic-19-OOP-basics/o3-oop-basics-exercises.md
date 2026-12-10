@@ -4,6 +4,8 @@
 
 These exercises teach you to define classes, create objects, use inheritance, and organize programs with object-oriented design.
 
+Use the [worked study log](01-oop-basics-lecture.md#worked-lesson) for composition and independent instance state. [Examples 7–18 and 21](02-oop-basics-examples.py) cover attributes, inheritance, special methods, validation, and composition.
+
 ---
 
 ## Exercise 1: Simple Class Definition
@@ -23,6 +25,10 @@ Pages: 328
 Book: Dune
 Author: Frank Herbert
 Pages: 682
+
+Book: The Little Prince
+Author: Antoine de Saint-Exupéry
+Pages: 96
 ```
 
 **Concepts:** Classes, constructors, attributes
@@ -56,7 +62,7 @@ Divide 10 / 5: 2.0
 - Implements deposit() and withdraw() methods
 - Track balance changes
 - Shows balance after each operation
-- Prevents overdrafts
+- Rejects nonpositive amounts and prevents overdrafts without changing the balance
 
 **Example:**
 ```
@@ -76,7 +82,7 @@ Final balance: 1300
 **Write a class that:**
 - Defines a `Student` class with name and grades
 - Stores multiple students in a list
-- Adds grades to each student
+- Gives each student their own grades list. Use `[86, 88, 91]` for Alice, `[84, 85, 88]` for Bob, and `[90, 92, 94]` for Charlie.
 - Calculates average for each
 - Compares grades between students
 
@@ -103,8 +109,8 @@ Highest: Charlie (92.0)
 **Example:**
 ```
 Car: Toyota Camry - Driving smoothly
-Motorcycle: Harley - Popping wheelies!
-Truck: Ford - Loading cargo
+Motorcycle: Harley Sportster - Popping wheelies!
+Truck: Ford F-150 - Loading cargo
 ```
 
 **Concepts:** Inheritance, child classes, method definition
@@ -134,17 +140,16 @@ Tweety: Tweet!
 ## Exercise 7: Encapsulation
 
 **Write a class that:**
-- Defines `SecurePassword` with private attribute
-- Implements setter with validation
-- Implements getter
-- Shows can't change password directly
-- Shows setter validates requirements
+- Defines `ReadingGoal` with a name-mangled `__minutes` attribute
+- Adds `set_minutes()` to accept positive values and raise `ValueError` for other values
+- Adds `get_minutes()` to read the current value
+- Tries `goal.__minutes` outside the class and observes `AttributeError`. The double underscore changes how the attribute name is stored so that class internals are less likely to collide with names used outside the class.
 
 **Example:**
 ```
-Setting valid password: Success
-Setting weak password: Failed (too short)
-Password length valid: True
+Setting goal to 30 minutes: Success
+Setting goal to 0 minutes: Rejected
+Current goal: 30 minutes
 ```
 
 **Concepts:** Encapsulation, private attributes, validation
@@ -157,7 +162,7 @@ Password length valid: True
 - Defines `Person` class with name, age
 - Implements __str__() for print()
 - Implements __repr__() for representation
-- Implements __eq__() for comparison
+- Implements `__eq__()` to compare the `name` and `age` of two `Person` objects. Return `NotImplemented` for unrelated types so Python can finish the comparison.
 - Creates and compares persons
 
 **Example:**
@@ -175,8 +180,8 @@ person1 == person2: True
 
 **Write classes that:**
 - Define `Engine` class with type, horsepower
-- Define `Car` class containing Engine
-- Car.start() uses engine.start()
+- Define a `Car` class that receives an `Engine` instance in `__init__` and stores it
+- Make `Car.start()` call `self.engine.start()`, then print that the car is driving
 - Shows object containing other objects
 - Demonstrates "has-a" relationship
 

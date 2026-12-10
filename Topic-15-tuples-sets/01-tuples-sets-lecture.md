@@ -6,6 +6,56 @@
 
 ---
 
+## Worked lesson
+
+### Represent a fixed pair and compare two groups
+
+A training program uses `(day, room)` to identify a session and tracks registrations for each session. Start with tuples for lookup keys and sets for unique participants.
+
+```python
+monday = ("Mon", "Room 2")
+wednesday = ("Wed", "Room 2")
+registrations = {
+    monday: {"Aya", "Jon", "Nora"},
+    wednesday: {"Jon", "Mina"},
+}
+
+day, room = monday
+monday_names = registrations[monday]
+wednesday_names = registrations[wednesday]
+
+print(f"{day} in {room}")
+print(sorted(monday_names | wednesday_names))  # ['Aya', 'Jon', 'Mina', 'Nora']
+print(sorted(monday_names & wednesday_names))  # ['Jon']
+print(sorted(monday_names - wednesday_names))  # ['Aya', 'Nora']
+print(sorted(monday_names ^ wednesday_names))  # ['Aya', 'Mina', 'Nora']
+```
+
+The union `|` answers “who signed up for at least one?”, the intersection `&` answers “who signed up for both?”, and the symmetric difference `^` answers “who signed up for exactly one?”. Difference `-` depends on operand order, so `wednesday_names - monday_names` gives only `Mina`. `sorted()` returns a list for the report so the display order is predictable.
+
+### Preserve first-seen order when removing duplicates
+
+```python
+names_entered = ["Jon", "Aya", "Jon", "Nora", "Aya"]
+seen = set()
+roster = []
+
+for name in names_entered:
+    if name not in seen:
+        seen.add(name)
+        roster.append(name)
+
+print(roster)  # ['Jon', 'Aya', 'Nora']
+```
+
+The set handles membership checks and the list records first appearance. A set by itself has no guaranteed iteration order. The empty set is `set()`, since `{}` creates an empty dictionary.
+
+A tuple's positions are fixed, and an object at one of those positions can still be mutable. For example, `("Mon", ["Aya"])` is a valid tuple whose inner list you can append to. This tuple is unhashable and cannot be used as a dictionary key. Write `("Mon",)` to create a one-item tuple. The comma makes it a tuple.
+
+**Check your understanding.** What changes if the program adds `"Aya"` to `monday_names` again? The set's membership and size stay the same. Then use intersections and directional differences in [the collections exercises](03-tuples-sets-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Sometimes you need more specialized collections:
@@ -327,13 +377,13 @@ set([1, 1, 2, 2, 3])  # Remove duplicates
 
 ## Mental Model 7: Tuples as Dictionary Keys (The Hashability Model)
 
-Only **immutable** objects can be dictionary keys.
+Dictionary keys must be hashable. A tuple is hashable when all of its elements are hashable.
 
 ```python
 # Lists can't be keys (mutable)
 d = {[1, 2]: "point"}  # ERROR!
 
-# Tuples can be keys (immutable)
+# Tuples of integers can be keys
 d = {(1, 2): "point"}  # OK
 d[(1, 2)]  # "point"
 

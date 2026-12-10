@@ -4,6 +4,8 @@
 
 These exercises build from simple input to realistic programs. Each exercise reinforces the key concepts: `input()` returns strings, you must convert for math, and users can type anything.
 
+Use the [delivery estimate walkthrough](01-input-lecture.md#worked-lesson) and [Examples 1–6](02-input-examples.py) to trace prompts and conversions. For this first pass, supply inputs in the requested format. The follow-ups on grades and speed use branches from [If/Else](../Topic-09-if-else/01-if-else-lecture.md).
+
 ---
 
 ## Exercise 1: Simple Greeting
@@ -26,13 +28,13 @@ Hello, Alice! It's nice to meet you.
 
 **Write a program that:**
 - Asks the user for their birth year
-- Calculates their age (assume current year is 2024)
-- Displays their age
+- Subtracts the birth year from the fixed reference year `2024`
+- Displays the age they reach during that year
 
 **Example interaction:**
 ```
 What year were you born? 2000
-You are 24 years old.
+In 2024 you turn 24.
 ```
 
 **Concepts:** String to integer conversion, basic math
@@ -96,25 +98,20 @@ Exchange rate (USD to EUR): 0.92
 
 ---
 
-## Exercise 6: Grade Letter Assignment
+## Exercise 6: Read a Test Score
 
 **Write a program that:**
-- Asks the user for a numeric score (0-100)
-- Assigns a letter grade:
-  - 90-100: A
-  - 80-89: B
-  - 70-79: C
-  - 60-69: D
-  - Below 60: F
-- Displays the letter grade
+- Asks the user for a whole-number score from 0 to 100
+- Converts the score with `int()` and displays the score and the points needed to reach 100
 
 **Example interaction:**
 ```
 Enter your score: 85
-Your grade: B
+Score: 85/100
+Points to 100: 15
 ```
 
-**Concepts:** Conversion, conditional logic, comparisons
+After [If/Else](../Topic-09-if-else/01-if-else-lecture.md#worked-lesson), add a letter grade. Use A for 90–100, B for 80–89, C for 70–79, D for 60–69, and F for 0–59. A score of `85` should display `Your grade: B`.
 
 ---
 
@@ -123,8 +120,7 @@ Your grade: B
 **Write a program that:**
 - Asks the user for three test scores
 - Calculates the average
-- Determines if the average is passing (>= 70)
-- Displays the average and pass/fail status
+- Displays the average to two decimal places
 
 **Example interaction:**
 ```
@@ -132,10 +128,9 @@ Test 1 score: 85
 Test 2 score: 92
 Test 3 score: 78
 Average: 85.00
-Status: PASS
 ```
 
-**Concepts:** Multiple inputs, averaging, Boolean output
+After [Comparisons](../Topic-08-comparison/01-comparisons-lecture.md), display the result of `average >= 70` as a Boolean. Use [If/Else](../Topic-09-if-else/01-if-else-lecture.md) when you want to display `Status: PASS` or `Status: FAIL`.
 
 ---
 
@@ -166,22 +161,17 @@ Total: 65.07
 
 **Write a program that:**
 - Asks for distance traveled (km)
-- Asks for time taken (hours)
-- Calculates average speed
-- Interprets speed:
-  - < 50 km/h: Slow
-  - 50-100 km/h: Normal
-  - > 100 km/h: Fast
+- Asks for time taken in hours, using a positive value
+- Calculates and displays average speed
 
 **Example interaction:**
 ```
 Distance (km): 150
 Time (hours): 2.5
 Average speed: 60.0 km/h
-Classification: Normal
 ```
 
-**Concepts:** Division, conditional categories
+After [If/Else](../Topic-09-if-else/01-if-else-lecture.md), classify the speed as `Slow` below 50 km/h, `Normal` from 50 to 100 inclusive, and `Fast` above 100. The sample speed should produce `Classification: Normal`.
 
 ---
 
@@ -189,7 +179,7 @@ Classification: Normal
 
 **Write a comprehensive program that:**
 - Asks for: name, age, city, favorite color, is student (yes/no)
-- Processes all inputs appropriately
+- Converts age to an integer so the program can calculate next year's age. Keeps the yes/no answer as text.
 - Displays a formatted summary with all information
 
 **Example interaction:**
@@ -211,23 +201,23 @@ Next year you'll be: 29 years old
 ================================
 ```
 
-**Concepts:** Multiple input types, text and numeric conversion, Boolean conversion, string formatting
+To match the sample's capitalization, try `.capitalize()` on the student answer. [Type Conversion](../Topic-06-type-conversion/01-type-conversion-lecture.md) shows how to interpret a yes/no answer as a Boolean when you need one.
 
 ---
 
 ## Challenge Exercises (Optional)
 
 ### Challenge 1: Loan Payment Calculator
-Ask for loan amount, interest rate, and years. Calculate monthly payment.
+Ask for loan amount, yearly interest percentage, and a positive number of years. For this simple-interest model, multiply principal by the rate as a decimal and the number of years. Add the interest to the principal and divide by `years * 12`. See Example 20 in the companion script.
 
 ### Challenge 2: Menu-Driven Calculator
-Ask user for two numbers and an operation (+, -, *, /). Perform calculation.
+Ask for two numbers and an operation (`+`, `-`, `*`, `/`). Choose a branch for each operation after [If/Else](../Topic-09-if-else/01-if-else-lecture.md). Use a nonzero divisor when testing division.
 
 ### Challenge 3: BMI Calculator
-Ask for weight (kg) and height (m). Calculate BMI and determine category.
+Read weight in kilograms and positive height in meters. Calculate `weight / height ** 2`. Add categories using the cutoffs in [Arithmetic Exercise 8](../Topic-07-arithmetic/03-arithmetic-exercises.md#exercise-8-bmi-calculator) after If/Else.
 
 ### Challenge 4: Time Zone Converter
-Ask for current hour and destination time difference. Calculate destination time.
+Ask for an hour from `0` to `23` and a signed offset in whole hours. Use the [arithmetic lesson's remainder operator](../Topic-07-arithmetic/01-arithmetic-lecture.md#worked-lesson) to wrap around the clock. Hour `22` with offset `+4` gives `2`.
 
 ---
 

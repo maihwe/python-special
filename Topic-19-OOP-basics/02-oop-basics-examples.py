@@ -2,7 +2,7 @@
 # Comprehensive examples of classes, objects, inheritance, and polymorphism
 
 # ============================================================================
-# EXAMPLE 1: Simple Class Definitionscl
+# EXAMPLE 1: Simple Class Definitions
 # ============================================================================
 # Define and create objects
 
@@ -358,6 +358,8 @@ class Person:
         self.age = age
     
     def __eq__(self, other):
+        if not isinstance(other, Person):
+            return NotImplemented
         return self.name == other.name and self.age == other.age
 
 person1 = Person("Alice", 30)
@@ -366,6 +368,7 @@ person3 = Person("Bob", 25)
 
 print(f"person1 == person2: {person1 == person2}")
 print(f"person1 == person3: {person1 == person3}")
+print(f"person1 == 'Alice': {person1 == 'Alice'}")
 print()
 
 # ============================================================================

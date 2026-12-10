@@ -1,5 +1,7 @@
 # Topic 1: Hello World - Exercises
 
+Use the [worked receipt](01-hello-world-lecture.md#worked-lesson) and [Examples 8–13 and 16](02-hello-world-examples.py) for printing numbers, multiple values, and quotation marks.
+
 ## Exercise 1: Exact Output
 Write a program that displays exactly:
 ```
@@ -51,7 +53,7 @@ Learning Python
 ```
 
 ## Exercise 8: Math Result
-Write a program that displays:
+Use a `print()` call that evaluates `2 + 2` to produce the final number.
 ```
 2 + 2 = 4
 ```

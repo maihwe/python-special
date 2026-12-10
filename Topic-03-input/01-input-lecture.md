@@ -6,6 +6,56 @@
 
 ---
 
+## Worked lesson
+
+### Read, convert, and display a delivery estimate
+
+Keep the answers as text until you know which parts your program will use for arithmetic. In this example a pickup code must keep its leading zeros, the parcel count is a whole number, and the unit price accepts a decimal point.
+
+```python
+pickup_code = input("Pickup code (such as 0042): ").strip()
+count_text = input("Number of parcels (whole number): ")
+price_text = input("Price per parcel (such as 2.50): ")
+
+parcel_count = int(count_text)
+unit_price = float(price_text)
+estimate = parcel_count * unit_price
+
+print(f"Pickup {pickup_code}")
+print(f"Estimated total: {estimate:.2f}")
+```
+
+```text
+Pickup code (such as 0042):  0042
+Number of parcels (whole number): 3
+Price per parcel (such as 2.50): 2.50
+Pickup 0042
+Estimated total: 7.50
+```
+
+The two spaces before `0042` in the first line come from the prompt and a space typed by the user. `input()` consumes the line ending. `.strip()` explicitly removes surrounding whitespace from the returned text. The numeric conversions produce `3` and `2.5`. Formatting with `.2f` displays two digits after the decimal point.
+
+### Inspect what came back from input
+
+Run this separate script and enter the three suggested answers. `repr()` displays a representation that makes quotes and invisible whitespace easier to see.
+
+```python
+answer = input("Enter nothing, some spaces, or 0042: ")
+print(repr(answer), type(answer).__name__)
+```
+
+| Keys entered before Enter | What `repr(answer)` shows | Meaning for the program |
+| --- | --- | --- |
+| No keys | `''` | An empty string |
+| Two spaces | `'  '` | A string containing two spaces |
+| `0042` | `'0042'` | Four characters that can be preserved as an identifier |
+
+`int("3.0")` raises `ValueError` because the text uses decimal notation. `int("-3")` succeeds, and the program still needs a business rule if parcel counts must be positive. [Type Conversion](../Topic-06-type-conversion/01-type-conversion-lecture.md) separates these two checks, and [Error Handling](../Topic-18-error-handling/01-error-handling-lecture.md) shows how to recover from invalid input.
+
+**Check your understanding.** What would `print(count_text * 2)` display if you entered `3`? It would display `33` because multiplying a string by an integer repeats its characters. Try the first five [input exercises](03-input-exercises.md) with one ordinary input and one boundary value each. Return to the grade assignment after [If/Else](../Topic-09-if-else/01-if-else-lecture.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Topics 1-2 taught you to display output and store data. But programs were **hardcoded** - the data never changed.
@@ -667,9 +717,7 @@ science_score = int(input("Science score: "))
 - Error handling makes robust programs
 
 **What's next:**
-Now you can get data from users. But what if that data is text you need to manipulate?
-
-Topic 4 teaches **Strings** - how to work with, transform, and analyze text data.
+[Topic 4, Data Types](../Topic-04-data-types/01-data-types-lecture.md), explains how to choose a type for each value a user enters.
 
 ---
 

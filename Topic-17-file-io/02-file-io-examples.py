@@ -190,12 +190,12 @@ print("-" * 50)
 
 headers = ["Name", "Age", "City"]
 rows = [
-    ["Alice", "30", "Boston"],
+    ["Doe, Alice", "30", "Boston"],
     ["Bob", "25", "NYC"],
     ["Charlie", "28", "LA"]
 ]
 
-with open("users.csv", "w", newline="") as f:
+with open("users.csv", "w", encoding="utf-8", newline="") as f:
     writer = csv.writer(f)
     writer.writerow(headers)
     writer.writerows(rows)
@@ -211,11 +211,11 @@ print()
 print("Example 12: Read CSV")
 print("-" * 50)
 
-with open("users.csv", "r") as f:
-    reader = csv.reader(f)
-    headers = next(reader)
+with open("users.csv", "r", encoding="utf-8", newline="") as f:
+    reader = csv.DictReader(f)
     for row in reader:
-        print(f"  {row[0]}: {row[1]} years old")
+        age = int(row["Age"])
+        print(f"  {row['Name']}: {age} years old, lives in {row['City']}")
 print()
 
 # ============================================================================

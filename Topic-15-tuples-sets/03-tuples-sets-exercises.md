@@ -4,6 +4,8 @@
 
 These exercises teach you to use tuples for immutable sequences and sets for unique unordered collections. You'll progress from basic creation and operations to solving real-world problems.
 
+Use the [worked registration problem](01-tuples-sets-lecture.md#worked-lesson) for tuple keys, set operations, and stable deduplication. [Examples 5–9 and 14–18](02-tuples-sets-examples.py) demonstrate these operations. Set displays below show membership. Use `sorted()` for a report with a fixed order.
+
 ---
 
 ## Exercise 1: Creating and Using Tuples
@@ -12,7 +14,7 @@ These exercises teach you to use tuples for immutable sequences and sets for uni
 - Creates tuple with 5 items
 - Accesses items by index
 - Uses negative indexing
-- Demonstrates immutability attempt
+- Attempts an item assignment in a separate run and observes `TypeError`
 
 **Example output:**
 ```
@@ -20,7 +22,7 @@ Tuple: (10, 20, 30, 40, 50)
 First: 10
 Last: 50
 Middle: 30
-Attempting to change tuple[0] = 99 → ERROR!
+Attempting to change the first item → TypeError
 ```
 
 **Concepts:** Tuple creation, indexing, immutability
@@ -73,8 +75,7 @@ After swap: a=20, b=10
 **Write a program that:**
 - Creates list of tuples
 - Unpacks tuples in for loop
-- Processes data from tuples
-- Collects results
+- Prints each point and collects `x + y` for each one in a list
 
 **Example output:**
 ```
@@ -83,6 +84,7 @@ Unpacking:
   (1, 2)
   (3, 4)
   (5, 6)
+Coordinate sums: [3, 7, 11]
 ```
 
 **Concepts:** Iteration, unpacking, tuple processing
@@ -94,7 +96,7 @@ Unpacking:
 **Write a program that:**
 - Creates dictionary with tuple keys
 - Accesses values by tuple key
-- Demonstrates why tuples work as keys
+- Explains why tuples of integers work as keys. Compare them with a tuple that contains a list, as in the worked lesson.
 - Shows board/position example
 
 **Example output:**
@@ -184,6 +186,7 @@ Set a: {1, 2, 3}
 Set b: {2, 3, 4}
 Difference (a - b): {1}
 Items only in a: {1}
+Symmetric difference (a ^ b): {1, 4}
 ```
 
 **Concepts:** Difference, symmetric difference, exclusion
@@ -195,18 +198,21 @@ Items only in a: {1}
 **Write a program that:**
 - Takes list with duplicate items
 - Converts to set (removes duplicates)
-- Converts back to list
+- Converts back to a sorted list for display
 - Shows statistics
 
 **Example output:**
 ```
 List with duplicates: [1, 2, 2, 3, 3, 3, 4]
 As set: {1, 2, 3, 4}
+Sorted unique list: [1, 2, 3, 4]
 Unique count: 4
 Removed: 3 duplicates
 ```
 
 **Concepts:** Deduplication, set conversion, statistics
+
+Use the first-seen approach in the worked lesson on `[3, 1, 3, 2, 1]`. The result should be `[3, 1, 2]`.
 
 ---
 
@@ -215,7 +221,7 @@ Removed: 3 duplicates
 ### Challenge 1: Venn Diagram
 - Create three sets (e.g., programming languages known by people)
 - Calculate all intersections, unions, differences
-- Visualize relationships
+- Show the groups in a text report using intersections and differences
 - Generate summary statistics
 
 ### Challenge 2: Word Analysis

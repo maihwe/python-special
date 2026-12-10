@@ -1,4 +1,4 @@
-# Topic 4: Strings - Elaborate Examples
+# Topic 5: Strings - Elaborate Examples
 # Each example demonstrates real string operations and methods
 
 # ============================================================================
@@ -511,21 +511,18 @@ print()
 print("Example 23: Email Parsing")
 print("-" * 50)
 
-email = "john.doe@example.com"
+email = "john.doe@mail.example.com"
 print(f"Email: {email}")
 
-# Split on @
-parts = email.split("@")
-username = parts[0]
-domain = parts[1]
+# This fixture has exactly one @. The last dot separates the suffix.
+username, domain = email.split("@", maxsplit=1)
+domain_name, suffix = domain.rsplit(".", maxsplit=1)
 
 print(f"Username: {username}")
 print(f"Domain: {domain}")
 
-# Further split domain
-domain_parts = domain.split(".")
-print(f"Domain name: {domain_parts[0]}")
-print(f"TLD: {domain_parts[1]}")
+print(f"Domain name: {domain_name}")
+print(f"TLD: {suffix}")
 print()
 
 # ============================================================================

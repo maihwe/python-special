@@ -4,6 +4,8 @@
 
 These exercises teach you to use while loops for repetition. You'll progress from simple counting loops to complex simulations and input validation.
 
+Use the [bounded input walkthrough](01-while-loops-lecture.md#worked-lesson) to trace counters across `break` and `continue`. [Examples 4–10, 16, 19, and 20](02-while-loops-examples.py) correspond to accumulation, input loops, nested loops, guessing, and retries.
+
 ---
 
 ## Exercise 1: Counting Loop
@@ -12,6 +14,7 @@ These exercises teach you to use while loops for repetition. You'll progress fro
 - Counts from 1 to 10
 - Uses a while loop
 - Displays each number
+- Prints `Finished` after the loop
 
 **Example output:**
 ```
@@ -67,8 +70,8 @@ Sum of 1 to 10: 55
 ## Exercise 4: Continue Practice
 
 **Write a program that:**
-- Prints numbers 1 to 10
-- Skips even numbers using continue
+- Visits numbers 1 through 10
+- Skips even numbers using `continue`. Make sure the counter changes on skipped iterations.
 - Shows odd numbers only
 
 **Example output:**
@@ -88,7 +91,7 @@ Sum of 1 to 10: 55
 
 **Write a program that:**
 - Asks user for age
-- Validates it's between 0-150
+- Converts with `int()` and accepts whole-number ages from `0` to `150`, including both boundaries
 - Keeps asking until valid
 - Shows success message
 
@@ -98,6 +101,8 @@ Enter age: 200
 Invalid! Must be 0-150
 Enter age: -5
 Invalid! Must be 0-150
+Enter age: abc
+Invalid! Please enter a whole number
 Enter age: 25
 ✓ Valid age: 25
 ```
@@ -110,7 +115,7 @@ Enter age: 25
 
 **Write a program that:**
 - Shows a simple menu (Add, Subtract, Quit)
-- Takes user input
+- Takes a choice as text. For choices `1` and `2`, read two whole numbers separated by a space and split the line before converting them.
 - Processes commands until user quits
 - Uses break to exit
 
@@ -155,7 +160,7 @@ Goodbye!
 ## Exercise 8: Number Guessing Game
 
 **Write a program that:**
-- Computer "thinks" of a number (1-10)
+- Starts with a fixed secret of `6` for the sample run. After reproducing it, use `random.randint(1, 10)` to choose a new secret as in the dice example.
 - User keeps guessing
 - Gives hints (too high/low)
 - Counts attempts
@@ -175,13 +180,13 @@ Correct! It took 3 guesses
 
 ---
 
-## Exercise 9: Accumulation - Sum List
+## Exercise 9: Accumulation - Running Sum
 
 **Write a program that:**
-- Asks user to enter numbers
+- Asks the user to enter whole numbers one at a time
 - User enters 0 to finish
 - Uses while loop to sum
-- Displays total and count
+- Displays the running total after each accepted number and the final total and count. Leave the sentinel out of both calculations.
 
 **Example interaction:**
 ```
@@ -203,7 +208,7 @@ Final sum: 35, Count: 3
 ## Exercise 10: Complex Validation - Password Retry
 
 **Write a program that:**
-- Asks for password (hardcoded)
+- Asks for a password and compares it with a hardcoded example value such as `"secret"`
 - Allows 3 attempts
 - Validates each attempt
 - Shows attempts remaining
@@ -226,10 +231,10 @@ Too many attempts. Access denied.
 ## Challenge Exercises (Optional)
 
 ### Challenge 1: Higher/Lower Game
-- Computer picks number 1-100
+- Use `random.randint(1, 100)` to pick the number
 - User guesses with feedback
 - Track number of guesses
-- Calculate efficiency rating
+- Classify up to seven guesses as `Efficient` and more than seven as `Keep practicing`
 
 ### Challenge 2: Multiplication Tables
 - Display custom sized multiplication table
@@ -238,8 +243,10 @@ Too many attempts. Access denied.
 - Proper formatting with columns
 
 ### Challenge 3: Loan Payoff Calculator
-- Loan amount, interest rate, monthly payment
+- Read principal, monthly interest rate, and monthly payment. For a first test use `1200`, `0.01`, and `110`.
+- Calculate interest on the remaining balance before each payment. Reject a payment that fails to cover the first month's interest, so the loop can make progress.
 - Loop until loan paid off
+- Cap the final payment at balance plus interest and choose a consistent cent rounding rule.
 - Track total paid, total interest
 - Display month-by-month breakdown
 

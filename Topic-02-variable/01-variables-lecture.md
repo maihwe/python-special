@@ -2,7 +2,57 @@
 
 ## Goal
 
-**Learn how to store data in variables. Understand that variables are labeled containers holding values in computer memory. Master the fundamental concept that programming is about storing, retrieving, and manipulating data.**
+**Bind names to values, read those bindings in expressions, and trace how reassignment changes program state.**
+
+---
+
+## Worked lesson
+
+### Track an inventory count one assignment at a time
+
+A store starts with 12 notebooks, receives 5, then sells 3. Preserve the opening count so the program can report the net change. Use names that include units when a quantity could be ambiguous, such as `shipping_cost_cents` or `elapsed_minutes`.
+
+```python
+notebooks_in_stock = 12
+opening_stock = notebooks_in_stock
+notebooks_in_stock = notebooks_in_stock + 5
+notebooks_sold = 3
+notebooks_in_stock -= notebooks_sold
+net_change = notebooks_in_stock - opening_stock
+
+print(f"Opening stock: {opening_stock}")
+print(f"Closing stock: {notebooks_in_stock}")
+print(f"Net change: {net_change:+d}")
+```
+
+```text
+Opening stock: 12
+Closing stock: 14
+Net change: +2
+```
+
+| Statement just executed | `opening_stock` | `notebooks_in_stock` | `net_change` |
+| --- | --- | --- | --- |
+| `notebooks_in_stock = 12` | Unbound | `12` | Unbound |
+| `opening_stock = notebooks_in_stock` | `12` | `12` | Unbound |
+| `notebooks_in_stock = notebooks_in_stock + 5` | `12` | `17` | Unbound |
+| `notebooks_in_stock -= notebooks_sold` | `12` | `14` | Unbound |
+| `net_change = notebooks_in_stock - opening_stock` | `12` | `14` | `2` |
+
+On the third assignment, Python reads the current stock, computes `12 + 5`, and binds `notebooks_in_stock` to `17`. `opening_stock` still refers to `12`. With integer operands, `-=` computes the difference and rebinds the name on the left.
+
+### Use assignment and comparison for different jobs
+
+```python
+score = 8
+print(score == 10)  # False
+score = score + 2
+print(score == 10)  # True
+```
+
+An expression using `==` produces a Boolean result. An assignment changes a binding. Try changing the opening stock to `0` in the inventory script and predict the closing stock before you run it. It should be `2`. Moving `opening_stock = notebooks_in_stock` after the delivery would make the reported net change `-3`, because the baseline would include the delivery.
+
+**Check your understanding.** In [the shopping cart exercise](03-variables-exercises.md#exercise-7-shopping-cart), use one name for the tax rate and another for the amount of tax. Explain which values would need to be recalculated if the rate changed after the total was computed.
 
 ---
 
@@ -39,108 +89,24 @@ Variables are the **foundation of all programming**. Without them, you can't bui
 
 ---
 
-## Mental Model 1: The Filing Cabinet (Physical Storage Model)
+## Mental Model 1: Names and objects
 
-Imagine your computer's memory as a massive filing cabinet with billions of drawers:
-
-```
-┌─────────────────────────────────────┐
-│         FILING CABINET              │
-│         (Computer Memory)           │
-├─────────────────────────────────────┤
-│                                     │
-│  [Drawer 1000]  age: 25            │
-│  Label: age                         │
-│  Contents: 25                       │
-│                                     │
-│  [Drawer 1001]  name: "Alice"      │
-│  Label: name                        │
-│  Contents: Alice                    │
-│                                     │
-│  [Drawer 1002]  balance: 1500.50   │
-│  Label: balance                     │
-│  Contents: 1500.50                  │
-│                                     │
-│  [Drawer 1003]  is_student: True   │
-│  Label: is_student                  │
-│  Contents: True                     │
-│                                     │
-│  [Drawer 1004]  [empty]            │
-│  [Drawer 1005]  [empty]            │
-│                                     │
-└─────────────────────────────────────┘
-```
-
-When you create a variable:
-
-```python
-age = 25
-```
-
-Python does this:
-1. **Finds empty drawer** (Computer allocates free memory location)
-2. **Puts value inside** (Stores 25 in that location)
-3. **Creates label** (Associates "age" with that location)
-
-When you use the variable:
-
-```python
-print(age)
-```
-
-Python does this:
-1. **Reads the label** ("age")
-2. **Finds the drawer** (Looks up which memory location has this label)
-3. **Gets the contents** (Retrieves the value: 25)
-4. **Uses it** (Displays or processes it)
-
-**Key insight:** The label is NOT the data. The data is in the drawer. The label just helps you find it.
+`age = 25` binds the name `age` to the integer object `25`. When Python evaluates `print(age)`, it looks up `age` and passes the object it finds to `print`. A **namespace** is a mapping from names to objects. The top level of a script has its own namespace.
 
 ---
 
-## Mental Model 2: Memory Locations - Where Variables Actually Live
+## Mental Model 2: Reassignment and shared references
 
-This is deeper than the filing cabinet. Let's understand actual computer memory.
+`previous_age = age` evaluates `age` and binds `previous_age` to that same object. Reassigning `age` to `26` changes one binding.
 
-Your computer's RAM is like a row of numbered boxes:
-
-```
-Memory Visualization:
-Address:  1000  1001  1002  1003  1004  1005  1006  1007  1008  1009
-Contents: [25]  [?]  ["A"]  [?]  [True] [?]  [1500][50]  [?]  [?]
-           ↑                          ↑              ↑
-         age=25                  is_student   balance=1500.50
+```text
+After previous_age = age     After age = 26
+age ───────────┐              age ──────────────> 26
+               ├──> 25
+previous_age ──┘              previous_age ─────> 25
 ```
 
-Each memory location has:
-- **Address** (location number like 1000, 1001, etc.)
-- **Contents** (the actual data stored there)
-
-A variable is Python's way of creating a **human-readable label** for these addresses:
-
-```python
-age = 25
-```
-
-Internally, Python:
-1. Allocates memory at address 1000
-2. Stores 25 at address 1000
-3. Creates internal mapping: "age" → 1000
-
-When you use `age`, Python:
-1. Looks up "age" in its mapping
-2. Finds it points to address 1000
-3. Retrieves the value at 1000 (which is 25)
-
-**Why this matters:** This explains why variables can change:
-
-```python
-age = 25      # Location 1000 contains: 25
-age = 26      # Location 1000 is updated to: 26 (old value discarded)
-print(age)    # Retrieves from 1000, gets 26
-```
-
-The drawer stays the same; only the contents change.
+These arrows show the bindings Python code can observe. [The lists lecture](../Topic-13-lists/01-lists-lecture.md) shows what happens when two names refer to a shared object whose contents can change.
 
 ---
 
@@ -238,7 +204,7 @@ Each type has different rules:
 - Used in conditions: if is_student: ...
 - Result of comparisons: age > 18 = True or False
 
-**Key insight:** Python tracks the type of each variable:
+`type(name)` reports the type of the object currently bound to the name.
 
 ```python
 age = 25
@@ -248,7 +214,7 @@ age = "25"
 print(type(age))  # <class 'str'> - now it's a string!
 ```
 
-You can **change the type** by assigning a different value:
+A name can be rebound to an object of a different type.
 
 ```python
 value = 42           # integer
@@ -265,11 +231,10 @@ This flexibility is powerful but also error-prone. Always know what type you're 
 
 The `=` sign in programming is NOT "equals" (like in math).
 
-It's **assignment**: "Store this value in this location."
+Assignment binds the name on the left to the value of the expression on the right.
 
 ```python
-age = 25  # Not "age equals 25" (math)
-          # Rather: "Store 25 in location labeled age"
+age = 25  # Bind age to the integer 25
 ```
 
 **Right side executes first:**
@@ -286,9 +251,8 @@ x = 5 + 3  # Python calculates: 5 + 3 = 8
 age = 25
 print(age)  # 25
 
-age = 30    # New value overwrites old
+age = 30    # Rebind age to 30
 print(age)  # 30
-            # The old value (25) is gone forever
 ```
 
 **You can use old value to create new:**
@@ -312,14 +276,14 @@ In programming, it's normal:
 
 A variable only exists in certain parts of your program.
 
-**Global scope:** Accessible everywhere
+**Module scope** covers names defined at the top level of a Python file. A function in that module can also read those names.
 ```python
 age = 25  # Defined at top level
 
 print(age)  # Can use it here
 ```
 
-**Local scope:** Accessible only in certain blocks (we'll cover this in functions)
+**Function scope** covers names local to a function call. An ordinary `if` or `for` block keeps assignments in the surrounding scope. [The functions lecture](../Topic-16-functions/01-functions-lecture.md) shows examples of local scope.
 
 For now, understand: **Variables are created where you define them, exist after definition.**
 
@@ -331,7 +295,7 @@ print(x)  # Works - x now exists
 
 ---
 
-## Mental Model 7: Mutability - Variables Can Change (State Model)
+## Mental Model 7: Reassignment tracks state
 
 Variables are called "variables" because they **vary**.
 
@@ -356,7 +320,7 @@ This is powerful because it lets programs respond to events:
 - Calculation completes → variable stores result
 - Data arrives → variable receives it
 
-Without mutability, programs would be static and useless.
+The numbers in this example are immutable. Each assignment changes which number `balance` refers to. The term **mutation** describes a change to the contents of an object itself, such as adding an item to a list.
 
 ---
 
@@ -398,10 +362,10 @@ Python conventions:
 **The question:** When I write `age = 25`, what's `age` and what's `25`?
 
 **The answer:**
-- `age` is the **variable name** (label for the drawer)
-- `25` is the **value** (contents of the drawer)
+- `age` is the **variable name**.
+- `25` is the **value** it refers to.
 
-```python
+```text
 age = 25
 │     │
 │     └─ Value (the number stored)
@@ -431,15 +395,7 @@ print(25)    # Direct → display
 
 **The question:** If I do `x = 5` then `x = 10`, where does 5 go?
 
-**The answer:** **It disappears. Permanently.**
-
-```python
-x = 5       # Memory location 1000 contains: 5
-x = 10      # Memory location 1000 is overwritten: now contains 10
-            # The 5 is gone forever (unless we saved it elsewhere)
-
-print(x)    # 10 (there's no way to get 5 back)
-```
+After rebinding `x`, reading it gives `10`. Any other name already bound to `5` can still be used to read `5`.
 
 If you need the old value, save it first:
 
@@ -485,14 +441,14 @@ my_age = 25
 
 Clear and unambiguous.
 
-### Confusion 4: "Why Do Variables Have Types?"
+### Confusion 4: What determines which operations work?
 
 **The question:** Why can't I just store anything anywhere?
 
-**The answer:** Types provide structure and safety.
+Python uses the types of the operands to decide which operations are supported.
 
 ```python
-# Without types, anything could happen:
+# A name can refer to objects of different types:
 age = 25          # number
 age = "25"        # string
 age = [2, 5]      # list
@@ -514,7 +470,7 @@ result = age + 10  # makes sense
 print(result)  # 35
 ```
 
-Python's dynamic typing (can change types) is flexible but error-prone if careless.
+Use names such as `age_text` and `age_years` when you keep both the raw string and the converted number. This makes each name's intended type clear.
 
 ### Confusion 5: "What's the Difference Between `=` and `==`?"
 
@@ -544,62 +500,17 @@ This is a common source of bugs (using `=` when you meant `==`).
 
 ---
 
-## How Variable Assignment Actually Works (Internal Mechanism)
+## Trace a name lookup and binding
 
-When Python executes `age = 25`:
-
-```
-Step 1: PARSE
-  Python reads: age = 25
-  Identifies:
-    - Left side: age (target for assignment)
-    - Right side: 25 (value to store)
-
-Step 2: EVALUATE RIGHT SIDE
-  Python evaluates: 25
-  Result: 25 (it's a literal, already evaluated)
-
-Step 3: ALLOCATE MEMORY
-  Python checks if "age" already exists
-  - If yes: will overwrite
-  - If no: allocates new memory location
-
-Step 4: DETERMINE TYPE
-  Python looks at value: 25
-  Determines type: integer (int)
-
-Step 5: CREATE BINDING
-  Python creates/updates mapping:
-    Variable name: "age"
-    Memory address: 1000
-    Value: 25
-    Type: int
-
-Step 6: STORE
-  Python writes 25 to memory address 1000
-
-Step 7: COMPLETE
-  Assignment done, Python continues
-```
-
-When you use the variable:
-
-```
+```python
+age = 25
+age = age + 1
 print(age)
-
-Step 1: LOOKUP
-  Python sees: age
-  Looks up in variable table
-  Finds: "age" → address 1000
-
-Step 2: RETRIEVE
-  Python reads memory at address 1000
-  Gets value: 25
-
-Step 3: USE
-  Python passes 25 to print()
-  print() displays: 25
 ```
+
+1. The first line binds `age` to the integer `25`.
+2. The second line reads the existing binding, computes `26`, and rebinds `age` to that value.
+3. The last line looks up the updated binding and passes `26` to `print`.
 
 ---
 
@@ -644,11 +555,11 @@ All of these work with variables to track state (what's happening right now).
 ## Summary - The Big Picture
 
 **What you learned:**
-1. Variables store data in memory
-2. Variables have names (labels) and values (contents)
-3. Variable names are for humans; computers use memory addresses
-4. Variables have types (int, str, bool, float, etc.)
-5. Variables can change (that's why they're called variables)
+1. Names refer to objects with values and types.
+2. Evaluating a name looks up its binding in scope.
+3. Python evaluates an assignment's right-hand side before binding the target.
+4. Two names can refer to the same object.
+5. Reassignment changes a binding.
 6. Assignment `=` differs from comparison `==`
 7. Following naming conventions matters for code quality
 
@@ -656,7 +567,7 @@ All of these work with variables to track state (what's happening right now).
 - Variables are the foundation of all programming
 - Without them, programs can't track state
 - Good variable names make code readable
-- Understanding memory helps prevent bugs
+- Tracing bindings helps explain how values change during execution
 - Types provide structure and catch errors
 
 **What's next:**
@@ -669,7 +580,7 @@ Topic 3 teaches **input()** - how to get data from people, not just hardcode it.
 ## What You Should Be Able To Do Now
 
 ✅ Create variables and assign values
-✅ Understand where variables live in memory
+✅ Trace which values are available to a name at each step
 ✅ Use meaningful variable names
 ✅ Know the type of a variable
 ✅ Change variables (reassignment)

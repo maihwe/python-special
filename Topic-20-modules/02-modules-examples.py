@@ -152,66 +152,57 @@ print(f"defaultdict: {dict(dd)}")
 print()
 
 # ============================================================================
-# EXAMPLE 9: Creating a Custom Module - Part 1
+# EXAMPLES 9–11: Create, Import, and Run a Custom Module
 # ============================================================================
-# Define functions in a module structure
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
 
-print("Example 9: Custom Module (Part 1 - Define)")
-print("-" * 50)
+module_source = '''def add(a, b):
+    return a + b
 
-# We'll simulate a module by defining functions here
-# In practice, this would be in a separate file
 
-class MathModule:
-    @staticmethod
-    def add(a, b):
-        return a + b
-    
-    @staticmethod
-    def multiply(a, b):
-        return a * b
-    
-    @staticmethod
-    def power(a, b):
-        return a ** b
+def multiply(a, b):
+    return a * b
 
-# This is like having a module with these functions
-print("Module simulated with class")
-print()
 
-# ============================================================================
-# EXAMPLE 10: Using Custom Module - Part 2
-# ============================================================================
-# Import and use the custom module
+def power(a, b):
+    return a ** b
 
-print("Example 10: Custom Module (Part 2 - Use)")
-print("-" * 50)
 
-# Simulate importing the module
-math_module = MathModule()
-
-print(f"add(5, 3) = {math_module.add(5, 3)}")
-print(f"multiply(5, 3) = {math_module.multiply(5, 3)}")
-print(f"power(2, 8) = {math_module.power(2, 8)}")
-print()
-
-# ============================================================================
-# EXAMPLE 11: __name__ == "__main__"
-# ============================================================================
-# Running code only when executed directly
-
-print("Example 11: Main Guard")
-print("-" * 50)
-
-# This demonstrates the pattern
-def demo_function():
-    return "Demo running"
-
-# This block runs only if script executed directly
 if __name__ == "__main__":
-    print(f"Running as main: {demo_function()}")
-else:
-    print("Imported as module (this won't print)")
+    print("Running math_utils directly")
+'''
+
+# Use a temporary folder as the working directory for the demo commands.
+with TemporaryDirectory() as folder:
+    module_path = Path(folder) / "math_utils.py"
+    module_path.write_text(module_source, encoding="utf-8")
+    print("Example 9: Create math_utils.py")
+    print(module_source)
+
+    print("Example 10: Import from math_utils in a Python command")
+    import_command = """from math_utils import add, multiply, power
+print(f"add(5, 3) = {add(5, 3)}")
+print(f"multiply(5, 3) = {multiply(5, 3)}")
+print(f"power(2, 8) = {power(2, 8)}")
+"""
+    imported = subprocess.run(
+        [sys.executable, "-c", import_command], cwd=folder, check=True, capture_output=True, text=True
+    )
+    print(imported.stdout, end="")
+
+    print("Example 11: Compare importing and running the module")
+    import_only = subprocess.run(
+        [sys.executable, "-c", "import math_utils"],
+        cwd=folder, check=True, capture_output=True, text=True,
+    )
+    print(f"Output of import math_utils: {import_only.stdout!r}")
+    direct = subprocess.run(
+        [sys.executable, "math_utils.py"], cwd=folder, check=True, capture_output=True, text=True
+    )
+    print(f"Output of running math_utils.py: {direct.stdout.strip()}")
 
 print()
 
@@ -222,8 +213,6 @@ print()
 
 print("Example 12: sys Module")
 print("-" * 50)
-
-import sys
 
 print(f"Python version: {sys.version}")
 print(f"Platform: {sys.platform}")
@@ -377,7 +366,7 @@ import importlib
 import math
 
 # Get module info
-print(f"Math module file: {math.__file__}")
+print(f"Math module origin: {math.__spec__.origin}")
 
 # Reload (rarely needed)
 importlib.reload(math)

@@ -4,13 +4,15 @@
 
 These exercises teach you to combine conditions elegantly using logical operators. You'll progress from simple and/or/not to complex multi-factor decisions used in real applications.
 
+Use the [reservation and division examples](01-logical-operators-lecture.md#worked-lesson) to check grouping and short-circuit behavior. [Examples 4 and 7–11](02-logical-operators-examples.py) show truth tables, precedence, De Morgan's laws, and cases where Python skips the right operand.
+
 ---
 
 ## Exercise 1: Simple 'and' Usage
 
 **Write a program that:**
 - Asks for age and if they have a driver's license
-- Uses 'and' to check both conditions
+- Uses `and` to require age at least `18` and a license for this exercise
 - Reports whether they can drive
 
 **Example interaction:**
@@ -73,20 +75,26 @@ Is it raining? no
 ## Exercise 4: Combining 'and' and 'or'
 
 **Write a program that:**
-- Asks for income level, credit score, employment years
-- Check eligibility with: (income >= 30000 or has_savings) and credit_score >= 650
+- Asks for yearly income, whether the applicant has savings, and credit score
+- Checks `(income >= 30000 or has_savings) and credit_score >= 650`
 - Reports loan eligibility
 
 **Example interaction:**
 ```
 Income: 50000
+Has savings (yes/no): no
 Credit score: 700
-Employment years: 3
 ✓ APPROVED
 
 Income: 20000
+Has savings (yes/no): no
 Credit score: 750
 ✗ DENIED
+
+Income: 20000
+Has savings (yes/no): yes
+Credit score: 650
+✓ APPROVED
 ```
 
 **Concepts:** Mixed logical operators, complex conditions
@@ -97,14 +105,14 @@ Credit score: 750
 
 **Write a program that:**
 - Demonstrates operator precedence
-- Shows how 'and' is evaluated before 'or'
-- Proves: A or B and C = A or (B and C)
+- Shows that `and` binds more tightly than `or`
+- Compares `A or B and C` with each parenthesized grouping. With `A` true, `or` can skip evaluation of its right operand.
 
 **Example output:**
 ```
 True or False and False
 Result: True
-(Because: True or (False and False) = True or False = True)
+Grouping: True or (False and False). The right operand is skipped.
 
 (True or False) and False
 Result: False
@@ -126,12 +134,14 @@ Result: False
 ```
 Testing: not (x >= 5 and y <= 10)
 With x=3, y=8:
-Method 1: not (True and True) = False
-Method 2: (not True) or (not True) = False
+Method 1: not (False and True) = True
+Method 2: (not False) or (not True) = True
 ✓ Both methods equal
 ```
 
 **Concepts:** De Morgan's Laws, simplification, equivalence
+
+Repeat with `x=5, y=10` to test the boundary where both comparisons are true. Compare the two forms of each law for all four Boolean input pairs.
 
 ---
 
@@ -163,36 +173,34 @@ Is archived: no
 
 **Write a program that:**
 - Validates a password with multiple requirements
-- Must have: length >= 8 AND (uppercase OR digits) AND (lowercase OR special chars)
+- Requires length at least `8`, at least one uppercase letter or digit, and at least one lowercase letter or special character. For this exercise, use `!`, `?`, and `#` as the special characters.
 - Reports validation result and missing requirements
 
 **Example interaction:**
 ```
 Password: Pass123!
 Length >= 8: ✓
-Has uppercase: ✓
-Has lowercase: ✓
-Has digit or special: ✓
+Uppercase or digit: ✓
+Lowercase or special: ✓
 ✓ VALID
 
 Password: pass
 ✗ INVALID
   - Too short (< 8)
-  - Missing uppercase
+  - Needs an uppercase letter or a digit
 ```
 
 **Concepts:** Multiple conditions, validation logic
+
+Example 20 in the companion script shows how to compute per-character checks. Or start with Boolean flags as in the lecture and compute them from a string after [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md).
 
 ---
 
 ## Exercise 9: Discount Eligibility (Complex)
 
 **Write a program that:**
-- User gets discount if ANY of:
-  - Purchase >= $100
-  - Is member AND purchase >= $50
-  - Has coupon AND not expired
-- Multiple discount levels based on conditions
+- Gets `10%` for purchases of at least `100`, `5%` for members who spend at least `50`, or `15%` for an unexpired coupon
+- Applies the highest eligible rate. Ask whether the coupon has expired only if the user has one.
 
 **Example interaction:**
 ```
@@ -216,9 +224,17 @@ Has coupon: no
 **Write a program that:**
 - Demonstrates short-circuit evaluation
 - Shows that second condition isn't always evaluated
-- Includes functions with side effects to show the difference
+- Uses a guarded division such as `total > 0 and done / total >= 0.75`. Try `(done, total)` values `(0, 0)`, `(2, 4)`, and `(3, 4)`.
 
-**Example output:**
+**Example with a guarded division:**
+```
+Done: 0, total: 0 → False (division skipped)
+Done: 2, total: 4 → False
+Done: 3, total: 4 → True
+```
+
+After [Functions](../Topic-16-functions/01-functions-lecture.md), try a right operand that prints when called, as in Example 10.
+
 ```
 Test: x == 5 and expensive_function()
 x = 3: expensive_function() was NOT called

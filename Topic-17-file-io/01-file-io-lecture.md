@@ -6,6 +6,74 @@
 
 ---
 
+## Worked lesson
+
+### Read rows with CSV quoting and save a report as JSON
+
+This program creates a sample file, reads its rows, writes a report, and reopens the report to verify the round trip. `TemporaryDirectory` gives the demonstration a workspace that Python removes when the outer `with` block ends.
+
+```python
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+with TemporaryDirectory() as folder:
+    csv_path = Path(folder) / "sessions.csv"
+    report_path = Path(folder) / "report.json"
+
+    with csv_path.open("w", encoding="utf-8", newline="") as source:
+        writer = csv.writer(source)
+        writer.writerow(["topic", "minutes"])
+        writer.writerow(["Loops, part 1", 25])
+        writer.writerow(["Fonctions avancées", 35])
+
+    with csv_path.open(encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source)
+        total_minutes = 0
+        for row in reader:
+            print(row["topic"])
+            total_minutes += int(row["minutes"])
+
+    report = {"total_minutes": total_minutes, "finished": True}
+    with report_path.open("w", encoding="utf-8") as destination:
+        json.dump(report, destination, indent=2)
+
+    with report_path.open(encoding="utf-8") as source:
+        saved_report = json.load(source)
+    print(saved_report)
+```
+
+```text
+Loops, part 1
+Fonctions avancées
+{'total_minutes': 60, 'finished': True}
+```
+
+The CSV writer surrounds `Loops, part 1` with quotes in the file. The reader interprets the quotes and returns that topic as one field. Splitting the raw line on commas would produce an extra field. `DictReader` takes the first row as column names and returns the remaining values as strings in this example, so the minutes still need `int()`. Pass `newline=""` for CSV so the CSV module handles line endings and embedded newlines.
+
+`json.dump` writes a Python value to a JSON file. It encodes `True` as `true`. `json.load` decodes the file into Python values, including an `int` for `60` and a `bool` for `true`. A JSON document may contain an object, an array, or another JSON value. Check the shape your program expects before using keys from external files. To serialize or parse a string in memory, use `json.dumps` or `json.loads`.
+
+### Predict where a file will open and what happens to its contents
+
+`Path("reports") / "summary.json"` builds a relative path. Python resolves it from the current working directory. `Path.cwd()` shows that directory. For a data file shipped next to a script, use `Path(__file__).resolve().parent / "data.txt"` inside that script. These choices make different assumptions about where the data belongs.
+
+| Mode | Existing file | Missing file |
+| --- | --- | --- |
+| `r` | Opens for reading | Raises `FileNotFoundError` |
+| `w` | Truncates on open, before the first write | Creates the file |
+| `a` | Adds each write at the end | Creates the file |
+| `x` | Raises `FileExistsError` | Creates a new file |
+
+`encoding="utf-8"` makes the text encoding explicit. Binary mode such as `rb` reads bytes and does not take an encoding. When processing a large text file, looping over `source` reads a line at a time from the buffered stream. `source.read()` with no size argument reads the remaining contents into memory.
+
+Use `path.stat().st_size` to measure the bytes on disk and `len(text.splitlines())` to count the lines returned by `path.read_text(encoding="utf-8")`. A character may occupy several bytes, and files with different line endings can contain the same number of lines.
+
+**Check your understanding.** What if a CSV record contains `oops` in the minutes column? Reading the field succeeds and converting it raises `ValueError`. [Error Handling](../Topic-18-error-handling/01-error-handling-lecture.md) shows how to report the row and decide whether to continue. Try the [JSON, CSV, and persistence exercises](03-file-io-exercises.md) with a quoted field and an empty data set.
+
+---
+
 ## Why This Matters - The Real Problem
 
 Without file I/O, programs lose all data when they stop:

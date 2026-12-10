@@ -58,3 +58,6 @@ print("Status: Passed")
 # Example 15: Mixed numbers and text
 print("You scored", 95, "out of 100")
 
+# Example 16: Display an expression and its value on the same line
+print("2 + 2", end=" = ")
+print(2 + 2)

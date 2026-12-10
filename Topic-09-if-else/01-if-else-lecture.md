@@ -2,7 +2,57 @@
 
 ## Goal
 
-**Learn to make decisions in programs. Understand if/else statements, multiple branches with elif, nested conditions, and how to control program flow based on conditions. Master the foundation of all interactive programs.** 1
+**Learn to make decisions in programs. Understand if/else statements, multiple branches with elif, nested conditions, and how to control program flow based on conditions. Master the foundation of all interactive programs.**
+
+---
+
+## Worked lesson
+
+### Assign one outcome per score
+
+A report needs exactly one of four labels. Scores outside `0` through `100` are invalid. Every valid score from `90` up is excellent, from `60` up is a pass, and below `60` needs a retake. An `if`/`elif`/`else` chain evaluates conditions in order and runs the first matching block.
+
+```python
+score = 90
+
+if score < 0 or score > 100:
+    result = "Invalid score"
+elif score >= 90:
+    result = "Excellent"
+elif score >= 60:
+    result = "Pass"
+else:
+    result = "Retake"
+
+print(result)  # Excellent
+```
+
+For `90` the invalid-score condition is false and `score >= 90` is true. Python sets `result` to `"Excellent"` and skips both the next condition and its body. When execution reaches the final unindented `print`, every possible branch has assigned `result`.
+
+| Try `score` | Expected result | What it checks |
+| --- | --- | --- |
+| `-1`, `101` | `Invalid score` | Values outside the allowed range |
+| `0`, `59` | `Retake` | Minimum and last value below passing |
+| `60`, `89` | `Pass` | First passing score and last value below excellent |
+| `90`, `100` | `Excellent` | First excellent score and maximum |
+
+Moving `elif score >= 60` above `elif score >= 90` makes the excellent branch unreachable. Any score that satisfies the stricter condition already matched the earlier one. Boundary checks make this ordering error visible.
+
+### Use separate checks for independent actions
+
+```python
+score = 95
+submitted_early = True
+
+if score >= 90:
+    print("Award excellence badge")
+if submitted_early:
+    print("Award early submission badge")
+```
+
+Both messages appear for this record. The first `if` finishes before Python evaluates the second. An `elif` for the second condition would skip the early submission badge whenever the excellence badge was awarded.
+
+**Check your understanding.** What if you indent `print(result)` under the first example's `else`? Only retakes produce output because the print call becomes part of that block. List the allowed outcomes and their boundaries before writing [the grade assignment exercise](03-if-else-exercises.md#exercise-7-grade-assignment-with-elif).
 
 ---
 

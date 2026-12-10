@@ -6,6 +6,55 @@
 
 ---
 
+## Worked lesson
+
+### Build a frequency report from a stream of labels
+
+Entries can arrive in any order and can repeat. After normalizing each entry, use the label as the key and its running count as the value.
+
+```python
+entries = [" Tea ", "coffee", "TEA", "", "Coffee", "water"]
+counts = {}
+
+for entry in entries:
+    name = entry.strip().casefold()
+    if name:
+        counts[name] = counts.get(name, 0) + 1
+
+for name, count in sorted(counts.items()):
+    print(f"{name}: {count}")
+```
+
+```text
+coffee: 2
+tea: 2
+water: 1
+```
+
+The first `Tea` finds no `"tea"` key, so `get` supplies `0` and the assignment stores `1`. When `TEA` arrives, the existing count is `1`, and the assignment updates it to `2`. Blank names skip the assignment. Dictionaries preserve insertion order. Sorting the key-value pairs explicitly gives the alphabetic order required by this report.
+
+### Choose how to handle a missing key
+
+```python
+delivery_dates = {"A-42": None, "A-43": "Friday"}
+
+for code in ("A-42", "A-43", "A-44"):
+    if code not in delivery_dates:
+        print(f"{code}: unknown order")
+    elif delivery_dates[code] is None:
+        print(f"{code}: date pending")
+    else:
+        print(f"{code}: {delivery_dates[code]}")
+```
+
+`delivery_dates.get("A-42")` and `delivery_dates.get("A-44")` both return `None`. Use a membership check when a present-but-unset value carries meaning. Use brackets for required keys so missing data raises `KeyError`. Use `.get(key, default)` when an absent key has a meaningful default, as with the count of zero above.
+
+A dictionary key must be hashable. Strings and numbers are hashable, as are tuples whose elements are all hashable. A list or a tuple containing a list cannot serve as a key. For an inventory indexed by a pair such as aisle and shelf, `(aisle, shelf)` works when each field is a string or number.
+
+**Check your understanding.** What would `"missing" in counts` test, and what would `2 in counts.values()` test? The first looks for a key and the second looks for a count of two. Apply those choices in [the dictionary exercises](03-dictionaries-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Many real-world problems need fast lookup by name, not position:
@@ -116,7 +165,7 @@ scores = {1: "first", 2: "second", 3: "third"}
 # Keys can be mixed (but avoid)
 mixed = {"name": "Alice", 1: "one", (1, 2): "tuple"}
 
-# Keys must be immutable
+# Keys must be hashable
 valid = {1: "a", "b": "c", (1, 2): "d"}
 invalid = {[1, 2]: "list"}  # ERROR! Lists aren't hashable
 ```
@@ -454,7 +503,7 @@ d  # {"a": 2} - second value wins
 
 **The question:** Can I use a list as key?
 
-**The answer:** No - keys must be immutable (hashable).
+Dictionary keys must be hashable. Lists cannot be hashed.
 
 ```python
 d = {[1, 2]: "value"}  # ERROR! Lists aren't hashable
@@ -482,7 +531,7 @@ value = d.get("key", default)
 
 **The question:** What's the order of items?
 
-**The answer:** Python 3.7+ preserves insertion order, but don't rely on order.
+Python 3.7 and later guarantee insertion order for dictionaries. Updating an existing key keeps its position. Removing it and adding it again places it at the end. Use `sorted(d)` when the task calls for key order.
 
 ```python
 d = {"b": 2, "a": 1, "c": 3}
@@ -505,16 +554,16 @@ Key lookup process:
 Result: O(1) average lookup time
 ```
 
-**Why immutable keys:**
+**Hashable and unhashable keys**
 
 ```python
-# Immutable: hash is stable
+# This tuple has only hashable elements
 key = (1, 2)
-hash(key)  # Same every time
+hash(key)  # Stable during the life of the object
 
-# Mutable: hash would change
+# Lists do not provide a hash
 key = [1, 2]
-hash(key)  # ERROR! Can't hash mutable
+hash(key)  # TypeError
 ```
 
 ---
@@ -576,7 +625,7 @@ products = {
 - Build complex data structures from dicts
 
 **What's next:**
-Now you have ordered (lists) and unordered (dicts) collections.
+Lists give you access by position. Dictionaries give you access by key and preserve insertion order.
 
 Topic 15 teaches **Tuples & Sets** - specialized collections for specific problems.
 

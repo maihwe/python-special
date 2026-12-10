@@ -4,6 +4,8 @@
 
 These exercises teach decision-making in programs. You'll progress from simple if statements to complex nested conditions with multiple criteria.
 
+Use the [worked score decision](01-if-else-lecture.md#worked-lesson) to trace first-match behavior. [Examples 1–8 and 13](02-if-else-examples.py) show single branches, branching chains, combined conditions, and inventory status.
+
 ---
 
 ## Exercise 1: Simple If Statement
@@ -11,7 +13,7 @@ These exercises teach decision-making in programs. You'll progress from simple i
 **Write a program that:**
 - Asks user for age
 - Checks if they can vote (>= 18)
-- Displays appropriate message
+- Prints `✓ You can vote` only when the condition is true
 
 **Example interaction:**
 ```
@@ -19,10 +21,9 @@ Age: 20
 ✓ You can vote
 
 Age: 16
-✗ You cannot vote yet
 ```
 
-**Concepts:** if/else, comparison operators
+The second run ends after the prompt. Exercise 2 uses `else` for two outcomes.
 
 ---
 
@@ -75,8 +76,8 @@ Zero
 
 **Write a program that:**
 - Asks for username and password
-- Checks if credentials are correct
-- If both correct, ask for additional verification
+- Checks against the demo values `"alice"` and `"secret123"`
+- If both match, asks for a verification code of `"123456"`
 - Grant access only if all checks pass
 
 **Example interaction:**
@@ -141,7 +142,8 @@ Is it holiday? no
 ## Exercise 7: Grade Assignment with Elif
 
 **Write a program that:**
-- Asks for test score
+- Asks for a whole-number test score
+- Reports `Invalid score` for a score below `0` or above `100`
 - Assigns letter grade:
   - A: 90-100
   - B: 80-89
@@ -168,7 +170,7 @@ Grade: F
 ## Exercise 8: Multiple Conditions with 'and'
 
 **Write a program that:**
-- Asks for username, password, and 2FA code
+- Asks for username, password, and verification code. Set the demo values to `"alice"`, `"secret"`, and `"123456"`.
 - Checks all three
 - Login only succeeds if ALL are correct
 
@@ -226,7 +228,7 @@ Credit score: 750
   - "REORDER" if stock < minimum
   - "LOW" if minimum <= stock < minimum × 1.5
   - "OK" if stock >= minimum × 1.5
-- Test with multiple items
+- Runs once per item. Test with separate runs, including a stock level exactly at the minimum.
 
 **Example interaction:**
 ```
@@ -258,9 +260,8 @@ Status: OK
 - Handle edge cases (midnight, etc.)
 
 ### Challenge 3: Number Classification
-- Classify numbers as prime, even, odd, perfect square, etc.
-- Multiple overlapping categories
-- Show all applicable classifications
+- Classify positive integers as even or odd, and report whether they are a perfect square. Use independent conditions so a number such as `16` can be both even and a square.
+- After [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md), test for a divisor from `2` through `n - 1` to add primality for integers greater than `1`.
 
 ### Challenge 4: Nested Decision Tree
 - Create a complex decision tree (like a quiz)

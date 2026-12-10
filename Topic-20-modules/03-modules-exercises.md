@@ -4,6 +4,8 @@
 
 These exercises teach you to create modules, organize packages, and structure professional Python projects.
 
+Use the [worked `study_log` package](01-modules-lecture.md#worked-lesson) to trace imports and run a package with `-m`. [Examples 1–3, 9–11, and 22](02-modules-examples.py) cover import forms, a local module, the main guard, and namespaces.
+
 ---
 
 ## Exercise 1: Creating a Simple Module
@@ -16,9 +18,11 @@ These exercises teach you to create modules, organize packages, and structure pr
 
 **Example:**
 ```
-from calculator import add, multiply
+from calculator import add, subtract, multiply, divide
 print(add(5, 3))       # 8
+print(subtract(5, 3))  # 2
 print(multiply(5, 3))  # 15
+print(divide(6, 3))    # 2.0
 ```
 
 **Concepts:** Creating modules, importing functions
@@ -150,10 +154,10 @@ if __name__ == "__main__":
 
 # main.py
 from demo import calculate
-# calculate() runs but not the guard code
+print(calculate())      # 42
 ```
 
-**Concepts:** Entry points, main guards
+Run `python demo.py` and `python main.py`. Each prints `42` once. Run `python -c "import demo"` to see that importing defines the function without invoking it.
 
 ---
 
@@ -194,11 +198,11 @@ print(p.name)
 ```
 import datetime as dt
 import random as rand
-from math import pi as PI
+import math as m
 
 print(dt.datetime.now())
 print(rand.randint(1, 10))
-print(PI)
+print(m.pi)
 ```
 
 **Concepts:** Aliasing, import variety
@@ -214,20 +218,16 @@ my_project/
     __init__.py
     main.py
     utils.py
-  tests/
-    __init__.py
-    test_utils.py
   main.py
-  requirements.txt
   README.md
 ```
 
 **Implement:**
-- my_package with functions
-- Tests that import from package
-- Main entry point
-- Documentation
-- Requirements file
+- Put a reusable function in `my_package/utils.py` and import it in `my_package/main.py`
+- Create a root `main.py` with a main guard that calls the package's entry function
+- Write a README that shows how to run it. Check that importing the reusable function produces no output.
+
+Add `tests/test_utils.py` after [Debugging and Testing](../Topic-21-debugging-testing/01-debugging-testing-lecture.md). When the project depends on another distribution, create `requirements.txt` and verify it in a fresh environment after [Virtual Environments and Dependencies](../Topic-22-environments-dependencies/01-environments-dependencies-lecture.md).
 
 **Concepts:** Professional organization, project structure
 
@@ -241,7 +241,7 @@ my_project/
   - `formatting.py` - format dates, numbers, text
   - `conversion.py` - convert between data types
   - `__init__.py` - expose all utilities
-- Write comprehensive tests
+- Verify each utility by importing it. Add a test suite after [Debugging and Testing](../Topic-21-debugging-testing/01-debugging-testing-lecture.md).
 - Create README with usage examples
 - Make it importable as: `from data_utils import validate_email`
 
@@ -253,19 +253,17 @@ my_project/
   - `utils.py` - helper functions
 - Implement proper imports
 - Use config module throughout
-- Test individual modules
+- Import and exercise modules separately. Add automated tests after Topic 21.
 - Create main.py that runs game
 
-### Challenge 3: Create a Web Scraper Package
+### Challenge 3: Package an HTML Extractor
+- Start with a local HTML file containing `<title>Study notes</title>`
 - Organize as package:
-  - `scraper.py` - main scraping logic
-  - `parser.py` - parse HTML
-  - `storage.py` - save to file/database
-  - `config.py` - URLs, settings
-  - `utils.py` - utilities
-- Use different modules for different concerns
-- Implement proper error handling
-- Use configuration module for settings
+  - `scraper.py` reads the fixture and calls the parser and writer
+  - `parser.py` extracts the text between the exact title tags in this fixture. Raise `ValueError` if a tag is absent.
+  - `storage.py` writes the extracted text to a file
+  - `config.py` supplies the input and output paths
+- Run from the package's parent directory. Check that the output file contains `Study notes`.
 
 ### Challenge 4: Analyze and Document Existing Module
 - Choose a standard library module (json, csv, re, etc.)
@@ -283,7 +281,7 @@ my_project/
 
 1. **Start small:** One module before multiple
 2. **Name clearly:** Module names describe contents
-3. **Use `__init__.py`:** Always include in packages
+3. For the regular packages in these exercises, include `__init__.py`.
 4. **Avoid circular imports:** Plan structure first
 5. **Test each module:** Import and test separately
 6. **Document code:** Add docstrings and comments

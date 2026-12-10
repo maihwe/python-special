@@ -4,8 +4,7 @@
 # ============================================================================
 # EXAMPLE 1: Creating and Using Basic Variables
 # ============================================================================
-# When you create a variable, Python allocates memory and stores the value.
-# The variable name becomes a label pointing to that memory location.
+# Assignment binds a name to the value of an expression.
 
 age = 25
 print("Example 1 - Basic Variable Creation:")
@@ -79,34 +78,24 @@ print(f"    - is_employed (type: {type(is_employed).__name__}): {is_employed}")
 print()
 
 # ============================================================================
-# EXAMPLE 5: Variables Store References to Values (Not the Value Itself)
+# EXAMPLE 5: Names Can Share an Object
 # ============================================================================
-# This is an important concept: variables store memory addresses (references),
-# not the values themselves. Python hides this complexity, but it matters.
-
 balance = 1000.00
-print("Example 5 - How Variables Reference Values:")
-print(f"  We create: balance = 1000.00")
-print(f"  Internally, Python:")
-print(f"    1. Allocates memory at some address (e.g., 0x7f84c4)")
-print(f"    2. Stores 1000.00 at that address")
-print(f"    3. Creates binding: 'balance' → that address")
-print(f"  When we use 'balance', Python:")
-print(f"    1. Looks up 'balance'")
-print(f"    2. Finds it points to 0x7f84c4")
-print(f"    3. Retrieves value from that address: 1000.00")
-print(f"  Current value: {balance}")
+opening_balance = balance   # Both names refer to the same object here.
+balance = balance - 50      # Only balance is rebound.
+print("Example 5 - Shared values and reassignment:")
+print(f"  Opening balance: {opening_balance:.2f}")
+print(f"  Current balance: {balance:.2f}")
 
 print()
 
 # ============================================================================
-# EXAMPLE 6: Variables Can Change Types
+# EXAMPLE 6: Rebinding a Name to a Different Type
 # ============================================================================
-# Python allows a variable to change its data type by reassignment.
-# This is flexible but can be error-prone.
+# The type belongs to the object that the name currently refers to.
 
 value = 42  # Initially an integer
-print("Example 6 - Variables Can Change Types:")
+print("Example 6 - Rebinding a Name to a Different Type:")
 print(f"  value = 42")
 print(f"    Type: {type(value)}")
 print(f"    Value: {value}")
@@ -443,34 +432,17 @@ print(f"    {score_number} + 10 = {result} ✓")
 print()
 
 # ============================================================================
-# EXAMPLE 20: Variables and Memory Addresses (Advanced Concept)
+# EXAMPLE 20: Preview of Identity and Equality
 # ============================================================================
-# Python hides memory addresses, but they exist. Python's `id()` shows them.
+# Each list literal makes a separate object, even with identical contents.
+first = [100]
+second = [100]
+alias = first
 
-x = 100
-y = 100
-z = x
-
-print("Example 20 - Understanding Variable Identity:")
-print(f"  x = 100")
-print(f"  y = 100")
-print(f"  z = x")
-print()
-print(f"  Memory addresses (Python id):")
-print(f"    id(x) = {id(x)}")
-print(f"    id(y) = {id(y)}")
-print(f"    id(z) = {id(z)}")
-print()
-print(f"  Analysis:")
-if id(x) == id(z):
-    print(f"    x and z point to SAME location (z = x copied the reference)")
-if id(x) == id(y):
-    print(f"    x and y happen to point to SAME location (Python optimization)")
-else:
-    print(f"    x and y are separate (different integers)")
-print()
-print(f"  Note: Python often optimizes small integers to share memory.")
-print(f"  The key lesson: variables are references to memory locations.")
+print("Example 20 - Identity and Equality:")
+print(f"  first == second: {first == second}")  # Equal contents
+print(f"  first is second: {first is second}")  # Separate objects
+print(f"  first is alias: {first is alias}")    # One shared object
 
 print()
 

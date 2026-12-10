@@ -6,6 +6,58 @@
 
 ---
 
+## Worked lesson
+
+### Translate a policy and test each route through it
+
+A workshop admits people with confirmed reservations. It also admits walk-in members while seats are available. Name each fact and group the walk-in requirements together.
+
+```python
+has_reservation = False
+is_member = True
+seats_available = 0
+
+walk_in_allowed = is_member and seats_available > 0
+can_enter = has_reservation or walk_in_allowed
+print(can_enter)  # False
+```
+
+| Has reservation | Is member | Seats available | Can enter |
+| --- | --- | --- | --- |
+| `True` | `False` | `0` | `True` |
+| `False` | `True` | `1` | `True` |
+| `False` | `True` | `0` | `False` |
+| `False` | `False` | `1` | `False` |
+
+`has_reservation or (is_member and seats_available > 0)` expresses the same policy in one expression. Comparisons bind more tightly than `not`, then `and`, then `or`. The parentheses expose the intended grouping to a reader. `(has_reservation or is_member) and seats_available > 0` imposes the seat requirement on reservations too. The first row distinguishes the two rules.
+
+### Use evaluation order to protect an operation
+
+```python
+tasks_done = 0
+total_tasks = 0
+ready_to_report = total_tasks > 0 and tasks_done / total_tasks >= 0.75
+print(ready_to_report)  # False
+```
+
+`and` evaluates the left operand first. If it is false in a Boolean context, Python skips the division. Swapping the operands would attempt to divide by zero before the guard could run. An `or` expression skips the right operand when the left operand is truthy.
+
+### Keep valid values that happen to be false in a Boolean context
+
+```python
+seats_available = 0
+print(seats_available or 10)  # 10
+
+display_count = 10 if seats_available is None else seats_available
+print(display_count)         # 0
+```
+
+`and` and `or` return one of their operands. The `or 10` expression uses `10` for any falsy left operand, including a valid seat count of zero. The conditional expression applies the fallback precisely when the count is missing.
+
+**Check your understanding.** By De Morgan's law, rewrite `not (has_reservation or walk_in_allowed)` as `not has_reservation and not walk_in_allowed`. Verify it for the four rows above, then apply the same method to [the logical operators exercises](03-logical-operators-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Real-world decisions rarely depend on a single condition:
@@ -258,32 +310,17 @@ Middle:   and
 Lowest:   or
 ```
 
-**Example:**
-
 ```python
-True or False and False
-
-# Method 1: Left to right (wrong)
-# (True or False) and False = True and False = False
-
-# Method 2: With precedence (correct)
-# True or (False and False) = True or False = True
-
-# Python uses Method 2: Result is True
+print(True or False and False)    # True
+print((True or False) and False)  # False
 ```
 
-**Why it matters:**
+Precedence groups the first expression as `True or (False and False)`. Python evaluates the left operand of `or` first and skips the grouped right operand. The explicit parentheses in the second expression put `and` on the outside, so Python evaluates its `False` operand.
 
 ```python
-x = 5
-is_valid = x > 0 and x < 10 or x == 20
-
-# With precedence:
-# (x > 0 and x < 10) or (x == 20)
-# If x=5: (True and True) or False = True
-
-# Without precedence (if read left-to-right):
-# Would be different
+x = 20
+print(x == 20 or x > 0 and x < 10)    # True
+print((x == 20 or x > 0) and x < 10)  # False
 ```
 
 **Use parentheses for clarity:**
@@ -617,18 +654,16 @@ if is_verified and has_access and is_not_banned:
 
 ```
 Step 1: Evaluate first condition
-Step 2: If False, return False immediately (short-circuit)
-Step 3: If True, evaluate second condition
-Step 4: Return result of second condition
+Step 2: If the first operand is falsy, return that operand
+Step 3: Otherwise, evaluate and return the second operand
 ```
 
 **For 'or':**
 
 ```
 Step 1: Evaluate first condition
-Step 2: If True, return True immediately (short-circuit)
-Step 3: If False, evaluate second condition
-Step 4: Return result of second condition
+Step 2: If the first operand is truthy, return that operand
+Step 3: Otherwise, evaluate and return the second operand
 ```
 
 **For 'not':**

@@ -1,32 +1,13 @@
-# Complete Python Curriculum - 20 Topics
+# Complete Python Curriculum
 
-A deep, comprehensive Python course for beginners.
-From "Hello World" to "Publishing Python Packages."
+A 23-topic course for beginners that starts with a first Python script and ends with testing, packaging, and publishing a command-line tool.
 
-**What's included:**
-- 20 topics with detailed lectures
-- 461 runnable examples
-- 280 exercises + 80 challenge exercises
-- 9 mental models per topic
-- Real-world applications
+Use Python 3.11 or newer for the full course. Start with the [course index](Top-00-curriculum/START-HERE-INDEX.md), which links to each lecture, runnable example, and exercise set.
 
-**Free sample:**
-Start with Topic 1 (Hello World) in `/01-hello-world/`
+1. Read the worked lesson in [Hello World](Topic-01-hello-world/01-hello-world-lecture.md).
+2. Run the example from the repository root with `python3 Topic-01-hello-world/02-hello-world-examples.py`. On Windows, use `py -3` in place of `python3` if you use the Python launcher.
+3. Complete the [first exercises](Topic-01-hello-world/03-hello-world-exercises.md), then follow the index in order.
 
-**Full course:**
-Get all 20 topics on Gumroad: [link to your Gumroad]
+The [consolidated course guide](Top-00-curriculum/PYTHON-COMPLETE-DEEP-CURRICULUM.md) collects shorter explanations for review. The [final challenge](Topic-23-packaging/03-packaging-exercises.md#challenge--package-a-tested-csv-report) combines file parsing, error handling, tests, and packaging.
 
-## Quick Start
-
-Topics progress from foundation to professional:
-1. Hello World → Variables → Input → Data Types
-2. Strings → Type Conversion → Arithmetic → Comparisons
-3. If/Else → Logical Operators → While Loops → For Loops
-4. Lists → Dictionaries → Tuples & Sets → Functions
-5. File I/O → Error Handling → OOP → Modules
-
-Each topic has:
-- `XX-topic-lecture.md` - Deep explanation
-- `XX-topic-examples.py` - Runnable examples
-- `XX-topic-exercises.md` - Practice exercises
 God bless you all

@@ -6,6 +6,61 @@
 
 ---
 
+## Worked lesson
+
+### Run a saved script from the terminal
+
+Open a terminal in the course folder, the one that contains `README.md`. A command at the terminal prompt starts a program. A line in a `.py` file is Python code that the interpreter runs.
+
+On macOS or Linux, check your interpreter and run the supplied example file.
+
+```sh
+python3 --version
+python3 Topic-01-hello-world/02-hello-world-examples.py
+```
+
+On Windows, use the Python launcher if it is available.
+
+```powershell
+py -3 --version
+py -3 Topic-01-hello-world/02-hello-world-examples.py
+```
+
+If the terminal reports that it cannot open the file, check that the path starts from the folder shown by `pwd` in a macOS or Linux shell or by `Get-Location` in PowerShell. If the Python command itself is unavailable, check that Python 3 is installed and that the terminal can find it. A running Python prompt shows `>>>`. Enter `exit()` there to return to the terminal before typing a command such as `python3 first_program.py`.
+
+### Predict the output before running it
+
+Save the following as `first_program.py` in your practice folder and run it using the same interpreter command and the new filename.
+
+```python
+print("Receipt")
+print("Items:", 2 + 3)
+print("2 + 3", end=" -> ")
+print(2 + 3)
+```
+
+```text
+Receipt
+Items: 5
+2 + 3 -> 5
+```
+
+On the second line, Python evaluates `2 + 3` first, then passes the text and the number to `print`. The comma separates the two arguments in the call. `print` puts a space between them by default. A call normally ends with a newline. The third call uses `end=" -> "`, so the fourth call continues on the same line. Quotes cause the characters `2 + 3` to be treated as literal text. The unquoted expression is evaluated.
+
+### Tell a syntax error from an execution error
+
+Try these edits one at a time and restore the file after each run.
+
+| Edit | What you should observe | What to inspect |
+| --- | --- | --- |
+| Remove the closing `)` on the last line | `SyntaxError` before any receipt output | The indicated line and any unclosed quotes or parentheses above it |
+| Change the last line to `print(total)` | The earlier calls produce output, then Python raises `NameError` | The name `total` has no value assigned in this script |
+| Change `2 + 3` on the second line to `2 * 3` | The script completes and prints `Items: 6` | The behavior changed even though the code is valid Python |
+
+**Check your understanding.** How many lines would appear if you removed the `end` argument? Four. Each call would then end with its own newline. Try matching the spaces, punctuation, and line breaks in [the output exercises](03-hello-world-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 You have a computer sitting in front of you. It's incredibly powerful but won't do anything unless you tell it what to do. Programming is the language you use to give it instructions.
@@ -93,11 +148,12 @@ Stage 4: PYTHON INTERPRETER STARTS
 
 Stage 5: PYTHON PARSES YOUR CODE
 ├─ Python reads: print("Hello, World!")
-├─ Python recognizes: print is a built-in function
+├─ Python recognizes: print is the name used in a function call
 ├─ Python recognizes: "Hello, World!" is a string (text in quotes)
 └─ Python understands the complete instruction
 
 Stage 6: PYTHON EXECUTES THE INSTRUCTION
+├─ Python looks up the name print and finds the built-in function
 ├─ Python internally calls: execute the print function
 ├─ Python prepares the text: "Hello, World!"
 ├─ Python passes it to the output system
@@ -328,9 +384,7 @@ print("Hello")   # Means: display the text Hello
 print(Hello)     # Means: display the value of variable Hello
 ```
 
-The quotes are a **syntax rule**. Without them, Python won't even understand what you're trying to do.
-
-But more importantly, they change the **semantic meaning** (what it does).
+Quotes are part of the syntax for a string literal. Both calls are valid syntax. The second call looks up `Hello` as a name and raises `NameError` if that name is undefined.
 
 ```python
 name = "Alice"

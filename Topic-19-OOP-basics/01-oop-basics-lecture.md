@@ -6,6 +6,60 @@
 
 ---
 
+## Worked lesson
+
+### Let an object hold and use other objects
+
+A study session has a topic and a duration. A study log contains sessions and computes their total. This relationship is composition. The log can call methods or read attributes on the session objects it holds.
+
+```python
+class StudySession:
+    def __init__(self, topic, minutes):
+        if minutes < 0:
+            raise ValueError("Minutes must be nonnegative")
+        self.topic = topic
+        self.minutes = minutes
+
+    def __str__(self):
+        return f"{self.topic}: {self.minutes} min"
+
+
+class StudyLog:
+    def __init__(self):
+        self._sessions = []
+
+    def add(self, session):
+        self._sessions.append(session)
+
+    def total_minutes(self):
+        total = 0
+        for session in self._sessions:
+            total += session.minutes
+        return total
+
+
+weekday_log = StudyLog()
+weekend_log = StudyLog()
+session = StudySession("Functions", 35)
+weekday_log.add(session)
+
+print(session)                      # Functions: 35 min
+print(weekday_log.total_minutes())  # 35
+print(weekend_log.total_minutes())  # 0
+```
+
+The call `weekday_log.add(session)` passes `weekday_log` as the method's `self`. `StudyLog.__init__` creates a new list on each instantiation, so the second log starts empty. If `_sessions = []` were at class level and the methods appended to it, both instances would share that list. The leading underscore marks `_sessions` as an internal attribute by convention. A caller can use `add()` and `total_minutes()` without learning how the sessions are stored.
+
+The duration check in `StudySession.__init__` rejects a negative value at construction. `minutes` is a public attribute here, so a caller can still reassign it later. If the duration rule must hold on updates, give callers a method or validated property for changing it. Adding `session` to the log shares the same object. If another name edits `session.minutes`, the next total reads the edited value.
+
+### Decide whether behavior belongs on a class
+
+Composition fits the log because it stores a collection of other objects. Inheritance fits a specialized session when callers can use it anywhere they expect the base session. If a report only needs to sum a list once, a function receiving that list has enough information and avoids introducing a class with state.
+
+**Check your understanding.** If you add the same 35-minute `session` twice to `weekday_log`, its total is `70`. The list holds two references and the loop counts both. Decide whether repeats are meaningful for your program, then practice designing that relationship in [the composition exercise](o3-oop-basics-exercises.md#exercise-9-composition).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Without OOP, programs become hard to organize:
@@ -337,7 +391,7 @@ class BankAccount:
             self._balance += amount
     
     def withdraw(self, amount):
-        if amount <= self._balance:
+        if 0 < amount <= self._balance:
             self._balance -= amount
     
     def get_balance(self):
@@ -348,7 +402,7 @@ account.deposit(100)
 print(account.get_balance())  # 1100
 ```
 
-**Privacy levels (Python convention):**
+**Attribute naming conventions**
 
 ```python
 class Example:
@@ -359,8 +413,10 @@ class Example:
         pass  # Convention: internal use only
     
     def __private_method(self):
-        pass  # Name mangled (more private)
+        pass  # Python stores this name as _Example__private_method
 ```
+
+Use a leading underscore to mark an internal attribute. With two leading underscores, Python rewrites the name to include the class name. This helps avoid accidental name clashes in subclasses. The syntactic transformation is called name mangling.
 
 ---
 
@@ -411,22 +467,29 @@ make_sound(Bird())  # Works
 
 ```python
 class Person:
-    def __init__(self, name):
+    def __init__(self, name, age):
         self.name = name
+        self.age = age
     
     def __str__(self):
-        return self.name  # For print()
+        return f"{self.name} ({self.age} years)"
     
     def __repr__(self):
-        return f"Person({self.name})"
+        return f"Person({self.name!r}, {self.age!r})"
     
     def __eq__(self, other):
-        return self.name == other.name  # For ==
+        if not isinstance(other, Person):
+            return NotImplemented
+        return self.name == other.name and self.age == other.age
 
-person = Person("Alice")
-print(person)  # Alice (uses __str__)
-person == Person("Alice")  # True (uses __eq__)
+person = Person("Alice", 30)
+print(person)                          # Alice (30 years)
+print(repr(person))                    # Person('Alice', 30)
+print(person == Person("Alice", 30))   # True
+print(person == Person("Alice", 31))   # False
 ```
+
+An equality method returns `NotImplemented` when the other operand is an unsupported type. Python can then try the other operand's comparison and apply its default behavior if needed. Keep `__str__` suitable for display and `__repr__` useful for inspecting the object's fields.
 
 **Common special methods:**
 

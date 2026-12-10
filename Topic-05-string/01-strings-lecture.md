@@ -1,8 +1,57 @@
-# Topic 4: Strings - Understanding and Manipulating Text
+# Topic 5: Strings - Understanding and Manipulating Text
 
 ## Goal
 
 **Learn how to work with text (strings) in Python. Understand that strings are sequences of characters with special operations. Master string methods, indexing, slicing, and manipulation. Recognize that text is one of the most important data types in programming.**
+
+---
+
+## Worked lesson
+
+### Turn a line of text into structured fields
+
+This inventory line contains a code, a separator, and a label. Clean the whitespace, keep the original label for display, and create a case-insensitive version for matching.
+
+```python
+raw_line = "  A-0042 |  Notebook refill  "
+code, label = raw_line.split("|", maxsplit=1)
+code = code.strip()
+label = label.strip()
+
+category = code[0]
+serial = code[2:]
+search_text = label.casefold()
+
+print(category, serial)                  # A 0042
+print(search_text == "NOTEBOOK REFILL".casefold())  # True
+print(f"{code:<8} {label}")               # A-0042   Notebook refill
+```
+
+`.split()` returns a list of pieces. The two names on the left take one piece each. `maxsplit=1` preserves additional separators in the label, so `"A-42 | notebooks | lined"` produces a label of `"notebooks | lined"` after stripping. The example assumes a separator is present. Given a line without one, unpacking raises `ValueError` because there is only one piece. Use `"|" in raw_line` to check before splitting when the data can be incomplete. In the f-string, `<8` left-aligns the code in a field at least eight characters wide.
+
+### Read a slice by its start and stop
+
+| Expression for `code = "A-0042"` | Result | Positions used |
+| --- | --- | --- |
+| `code[-1]` | `"2"` | Last position |
+| `code[:2]` | `"A-"` | Positions `0` and `1` |
+| `code[2:5]` | `"004"` | Positions `2`, `3`, and `4` |
+| `code[2:]` | `"0042"` | Position `2` through the end |
+| `code[20:]` | `""` | No positions in bounds |
+| `code[20]` | `IndexError` | A single requested position must exist |
+
+Text methods produce values you can assign or pass on. For example, `label.strip()` by itself leaves the existing binding in place. `label = label.strip()` rebinds it to the cleaned result. `.strip()` removes whitespace only at the edges. Use `" ".join(text.split())` to collapse runs of whitespace inside a label as well.
+
+### Work with human text and visible characters
+
+```python
+print("Straße".casefold() == "STRASSE".casefold())  # True
+print(len("\u00e9"), len("e\u0301"))              # 1 2
+```
+
+Python indexes a `str` by Unicode code points. `"\u00e9"` is one code point and `"e\u0301"` is an `e` followed by a combining accent. The two strings can look the same on screen. Case folding handles case differences. When a comparison must also treat these spellings of an accent as equivalent, use a consistent normalization form such as NFC from the standard library's `unicodedata` module.
+
+**Check your understanding.** What happens to `serial` if you apply `int(serial)`? The result is `42`, so the leading zeros disappear. Practice preserving them in [the string exercises](03-strings-exercises.md). The simple split in this lesson assumes a separator with no quoting rules. [File I/O](../Topic-17-file-io/01-file-io-lecture.md) shows how to read quoted CSV fields.
 
 ---
 
@@ -38,7 +87,7 @@ Strings are not just containers for text—they're tools for **analyzing, transf
 
 ## Mental Model 1: Strings Are Sequences (Sequential Data Model)
 
-A string is a **sequence of characters**. Each character is stored in order.
+A string is a sequence of Unicode code points. With simple letters such as those in `"Hello"`, each position corresponds to one visible character.
 
 ```
 String: "Hello"
@@ -63,7 +112,7 @@ print(text[4])  # o (last character)
 
 **Why 0-based indexing?**
 
-In computer science, counting starts at 0. This is a universal convention:
+Python's sequence indices count from zero:
 - First character: index 0
 - Second character: index 1
 - Third character: index 2
@@ -156,7 +205,7 @@ variable_name.method_name(arguments)
 - `.endswith(text)` → check ending
 - `.find(text)` → find position of substring
 
-**Important:** Methods return new strings (remember: immutable!)
+Transformations such as `.upper()` return text. Queries such as `.startswith()` return a Boolean, `.find()` returns an integer, and `.split()` returns a list. The source string is immutable.
 
 ```python
 text = "hello"
@@ -537,23 +586,22 @@ Step 5: ASSIGNMENT (if done)
   Variable now points to "HELLO"
 ```
 
-Every string method follows this pattern:
-1. Examine string
-2. Apply transformation
-3. Create new string
-4. Return new string
-5. Original unchanged
+This trace describes a text transformation. The return type depends on the method you call, and case conversion follows Unicode case mappings.
 
 ---
 
 ## Real-World String Operations
 
-**Email validation (simple):**
+**Split a supplied email address**
+
 ```python
-email = user_input
-if "@" in email and "." in email:
-    print("Valid email format")
+email = "john.doe@mail.example.com"
+username, domain = email.split("@", maxsplit=1)
+domain_name, suffix = domain.rsplit(".", maxsplit=1)
+print(username, domain_name, suffix)  # john.doe mail.example com
 ```
+
+`rsplit` starts from the right. With one split, it keeps the subdomain together with the rest of the domain name. This example starts with a known fixture. Before unpacking unknown input, verify that the expected separators and fields are present.
 
 **Name formatting:**
 ```python
@@ -589,7 +637,7 @@ url = base + endpoint  # "https://example.com/api/users"
 1. Strings are sequences of characters with positions
 2. Indexing and slicing extract individual characters or portions
 3. Strings are immutable (unchangeable)
-4. Methods transform strings and return new strings
+4. String methods can return transformed text or report information about the text
 5. String concatenation joins text
 6. String formatting creates readable output
 7. Common methods: upper, lower, replace, split, join, strip
@@ -605,7 +653,7 @@ url = base + endpoint  # "https://example.com/api/users"
 **What's next:**
 Now you can display text and work with strings. But what if you need to do calculations?
 
-Topic 5 teaches **Type Conversion** - how to transform between different data types (string to number, number to string, etc.)
+Topic 6 teaches **Type Conversion** - how to transform between different data types (string to number, number to string, etc.)
 
 ---
 

@@ -410,24 +410,35 @@ print()
 # ============================================================================
 # EXAMPLE 19: Retry Logic
 # ============================================================================
-# Retry failed operations
+# A temporary failure can succeed on a later attempt.
 
 print("Example 19: Retry Logic")
 print("-" * 50)
 
-def try_convert(value, max_retries=3):
-    """Try to convert, retrying on failure."""
-    for attempt in range(max_retries):
-        try:
-            return int(value)
-        except ValueError:
-            if attempt < max_retries - 1:
-                print(f"Attempt {attempt + 1} failed, retrying...")
-            else:
-                print(f"All {max_retries} attempts failed")
-                return None
+class TemporaryReadError(Exception):
+    pass
 
-result = try_convert("not a number")
+
+def run_with_retries(operation, max_attempts=3):
+    """Return the result of the first successful attempt."""
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return operation()
+        except TemporaryReadError as exc:
+            print(f"Attempt {attempt} failed: {exc}")
+    return None
+
+
+readiness = iter([False, False, True])
+
+
+def read_sample():
+    if not next(readiness):
+        raise TemporaryReadError("file is still being prepared")
+    return "ready"
+
+
+result = run_with_retries(read_sample)
 print(f"Result: {result}")
 print()
 
@@ -449,14 +460,13 @@ with open("demo.txt", "r") as f:
 
 print(f"File content: {content}")
 
-# File automatically closed even if error occurs
+# The file closes before control reaches the handler.
 try:
     with open("demo.txt", "r") as f:
-        # If error here, file still closes
-        content = f.read()
-        print(f"Read successfully")
-except Exception as e:
+        int(f.read())
+except ValueError as e:
     print(f"Error: {e}")
+    print(f"File closed: {f.closed}")
 
 print()
 

@@ -4,6 +4,8 @@
 
 These exercises teach you to read and write files, persist data, and work with structured formats like CSV and JSON. You'll progress from basic file operations to complex data processing pipelines.
 
+Use the [worked CSV and JSON round trip](01-file-io-lecture.md#worked-lesson) for paths, encodings, and quoted fields. [Examples 1–12, 14, and 16](02-file-io-examples.py) show file modes, structured data, byte size, and missing files.
+
 ---
 
 ## Exercise 1: Create and Write File
@@ -30,20 +32,22 @@ Content:
 ## Exercise 2: Read Entire File
 
 **Write a program that:**
-- Reads entire file at once
-- Displays content
-- Shows file size
-- Counts lines
+- Reads a UTF-8 `names.txt` containing `"Alice\nBob\nCharlie\nDiana\n"`. Create it with LF line endings to match the sample byte count.
+- Displays the whole content, counts lines with `.splitlines()`, and reads the byte size with `Path("names.txt").stat().st_size`
 
 **Example:**
 ```
 File: names.txt
-Content: Alice, Bob, Charlie, Diana
+Content:
+Alice
+Bob
+Charlie
+Diana
 Lines: 4
-Size: 42 bytes
+Size: 24 bytes
 ```
 
-**Concepts:** read(), file size, line counting
+The four names and four LF line endings each use one byte per ASCII character in UTF-8. A file with CRLF line endings uses two bytes per line ending.
 
 ---
 
@@ -64,7 +68,7 @@ Line 3: Charlie
 Total: 3 lines
 ```
 
-**Concepts:** readline(), readlines(), line processing
+**Concepts:** File iteration, `.strip()`, line processing
 
 ---
 
@@ -111,17 +115,20 @@ File content:
 ## Exercise 6: Parse Delimited Data
 
 **Write a program that:**
-- Creates file with delimited data
-- Reads and parses
-- Extracts fields
-- Performs calculations
+- Creates the text fixture shown below
+- Reads the header separately and splits each data line on whitespace
+- Converts ages to integers, lists the cities, and calculates the average age
 
 **Example:**
 ```
-File: name age city
+name age city
 Alice 30 Boston
 Bob 25 NYC
-Processing: Extract cities, calculate average age
+```
+
+```text
+Cities: Boston, NYC
+Average age: 27.5
 ```
 
 **Concepts:** String splitting, parsing, data extraction
@@ -138,9 +145,9 @@ Processing: Extract cities, calculate average age
 
 **Example:**
 ```
-Original: {name: Alice, age: 30, hobbies: [reading, coding]}
+Original: {'name': 'Alice', 'age': 30, 'hobbies': ['reading', 'coding']}
 Saved to JSON
-Loaded: Same structure restored
+Loaded data equals original: True
 ```
 
 **Concepts:** JSON serialization, JSON deserialization
@@ -150,16 +157,17 @@ Loaded: Same structure restored
 ## Exercise 8: Process CSV File
 
 **Write a program that:**
-- Reads CSV file
-- Processes rows
-- Calculates statistics
-- Generates report
+- Reads `scores.csv` using `csv.DictReader` and `newline=""`
+- Keeps the quoted name as one field and converts each `score` to an integer
+- Reports the average and highest score. Report `No scores` for a file with only the header.
 
-**Example:**
+```csv
+name,score
+"Doe, Alice",85
+Bob,92
 ```
-CSV: name, score
-Alice, 85
-Bob, 92
+
+```text
 Report: Average: 88.5, Highest: 92
 ```
 
@@ -190,9 +198,9 @@ Using default data instead
 
 **Write a program that:**
 - Implements simple data persistence
-- Save data to file
-- Load data from file
-- Verify data survives program restart
+- Saves `{"Alice": 95}` as JSON from `save_scores.py`
+- Starts a separate Python process with `load_scores.py` and reads the same data file
+- Verifies the loaded score is `95`
 
 **Example:**
 ```

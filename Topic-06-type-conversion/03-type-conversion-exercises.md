@@ -1,8 +1,10 @@
-# Topic 5: Type Conversion - Exercises
+# Topic 6: Type Conversion - Exercises
 
 ## Overview
 
 These exercises build from simple conversions to complex validation and calculation workflows. Each exercise reinforces the importance of converting between types at the right time.
+
+Use the [parsing walkthrough](01-type-conversion-lecture.md#worked-lesson) and [Examples 5–10 and 18–21](02-type-conversion-examples.py) for conversion, failure handling, and converting selected fields.
 
 ---
 
@@ -83,7 +85,7 @@ Total: $29.97
 
 **Write a program that:**
 - Asks yes/no questions (3 times)
-- Converts responses to boolean
+- Trims and case-folds each response. Compare each with `"yes"` to get a Boolean. Assume the supplied answers are yes or no.
 - Counts how many "yes" answers
 - Displays the count
 
@@ -105,17 +107,24 @@ You answered yes to 2 questions
 - Asks for an integer
 - Validates it can be converted
 - If valid: display the number and its type
-- If invalid: display error and ask again (loop)
+- If invalid: display an error and end the run
 
 **Example interaction:**
 ```
 Enter integer: abc
 ✗ Not a valid integer
+```
+
+On a fresh run, a whole number should succeed.
+
+```
 Enter integer: 42
 ✓ Number: 42 (type: <class 'int'>)
 ```
 
 **Concepts:** `try/except`, `type()`, input validation
+
+The retry version is the first challenge. Use [While Loops](../Topic-11-while-loops/01-while-loops-lecture.md#worked-lesson) for that version.
 
 ---
 
@@ -134,6 +143,8 @@ Enter a number: 150
 ```
 
 **Concepts:** Conversion, comparison, conditional logic
+
+Use the `if`/`elif`/`else` pattern from [If/Else](../Topic-09-if-else/01-if-else-lecture.md) for the labels. To practice conversion first, print the three Boolean comparisons with `100`.
 
 ---
 
@@ -155,17 +166,17 @@ Celsius: 25
 
 ---
 
-## Exercise 9: CSV Parser with Type Conversion
+## Exercise 9: Comma-Delimited Fields with Type Conversion
 
 **Write a program that:**
-- Asks for a CSV line (Name,Age,Score)
+- Asks for a line with name, age, and score separated by commas. Assume there are three fields and no quoting.
 - Splits by comma
 - Converts Age to int, Score to float
 - Displays each field with its type
 
 **Example interaction:**
 ```
-Enter CSV (Name,Age,Score): Alice,25,92.5
+Enter record (Name,Age,Score): Alice,25,92.5
 Name: Alice (type: str)
 Age: 25 (type: int)
 Score: 92.5 (type: float)
@@ -205,10 +216,10 @@ Total: $65.07
 ## Challenge Exercises (Optional)
 
 ### Challenge 1: Input Validation Loop
-Write a program that keeps asking for an age until a valid integer (0-150) is entered.
+After [While Loops](../Topic-11-while-loops/01-while-loops-lecture.md), keep asking for an age until an integer from `0` through `150` is entered. Try `oops`, `151`, and `0` in that order.
 
 ### Challenge 2: Percentage Grade Calculator
-Ask for test score and total possible points (both text). Calculate percentage and assign letter grade.
+Ask for test score and a positive number of possible points. Convert both and calculate the percentage. Use the grade rules in [If/Else Exercise 7](../Topic-09-if-else/03-if-else-exercises.md#exercise-7-grade-assignment-with-elif) for whole-number percentages.
 
 ### Challenge 3: Multi-Currency Converter
 Ask for amount and conversion rate. Convert between currencies with proper formatting.

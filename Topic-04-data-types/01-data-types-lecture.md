@@ -6,6 +6,55 @@
 
 ---
 
+## Worked lesson
+
+### Choose a type according to what a field represents
+
+A score report includes an identifier, a completed-round count, a progress measurement, a registration flag, and a score that may be missing.
+
+| Field | Example | Type | Reason |
+| --- | --- | --- | --- |
+| Player ID | `"0074"` | `str` | The leading zeros are part of the identifier |
+| Completed rounds | `2` | `int` | Rounds are counted in whole units |
+| Progress in percent | `25.5` | `float` | The measurement can include a fractional part |
+| Registered | `True` | `bool` | The field answers a yes-or-no question |
+| Score | `None` or `0` | `NoneType` or `int` | An unrecorded score and a recorded zero carry different information |
+
+```python
+player_id = "0074"
+rounds_completed = 2
+progress_percent = 25.5
+is_registered = True
+score = None
+
+print(player_id, type(player_id).__name__)    # 0074 str
+print(rounds_completed + 1)                  # 3
+print(progress_percent / 100)                # 0.255
+print(is_registered, type(score).__name__)   # True NoneType
+print(score is None, bool(score))            # True False
+
+score = 0
+print(score is None, bool(score))            # False False
+```
+
+Both `None` and `0` are false in a Boolean context. The identity check `score is None` asks whether the score is missing. `type(value).__name__` gives a short label, while `repr(value)` makes the distinction between `"42"` and `42` visible even though `print()` displays them the same way.
+
+### Inspect a type or check a type relationship
+
+```python
+print(type(True).__name__)               # bool
+print(isinstance(True, bool))            # True
+print(isinstance(True, int))             # True
+print(isinstance(2, (int, float)))       # True
+print(type(True) is int)                 # False
+```
+
+`isinstance` accepts subclasses and can check against a tuple of types. Python's `bool` is a subclass of `int`. If a field accepts only ordinary `int` values, a check of the exact type excludes `True` and `False`. Pick the check based on which inputs the field permits.
+
+**Check your understanding.** Predict `type(5 + 2.0).__name__`, `type(5 / 2).__name__`, and `type(5 // 2).__name__`. The results are `float`, `float`, and `int`. Trace the value and type separately when doing [the data types exercises](03-data-types-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 You've worked with numbers and text, but never formally asked: **Why are they different?**
@@ -120,7 +169,7 @@ For now, focus on the basic types: **int, float, str, bool, None**.
 **Properties of integers:**
 - No decimal point
 - Can be positive, negative, or zero
-- Can be very large (Python has no limit)
+- Uses arbitrary precision, with practical limits set by available memory
 - Operations: +, -, *, //, %, **
 - Exact representation (no rounding errors)
 
@@ -303,7 +352,7 @@ if True:
 
 ## Mental Model 7: None - The Absence of Value (NoneType)
 
-**None** is a special type representing **"nothing"** or **"absence of value"**.
+`None` is the sole value of type `NoneType`. Use it to represent an absent value.
 
 ```python
 None        # represents nothing

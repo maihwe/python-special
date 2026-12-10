@@ -6,6 +6,55 @@
 
 ---
 
+## Worked lesson
+
+### Give every iteration a way to finish or make progress
+
+This logging prompt allows up to three entries and stops early on Enter. Negative or nonnumeric entries consume an attempt but add nothing to the total. The loop needs two pieces of state, `attempts_left` to bound the number of entries and `total_minutes` to hold the sum of accepted ones.
+
+```python
+attempts_left = 3
+total_minutes = 0
+
+while attempts_left > 0:
+    text = input("Study minutes, or Enter to finish: ").strip()
+    if text == "":
+        break
+
+    attempts_left -= 1
+    try:
+        minutes = int(text)
+    except ValueError:
+        print("Enter a nonnegative whole number.")
+        continue
+
+    if minutes < 0:
+        print("Enter a nonnegative whole number.")
+        continue
+
+    total_minutes += minutes
+
+print(f"Total minutes: {total_minutes}")
+```
+
+| Entry | Attempts before | Attempts after | Total after | What happens next |
+| --- | --- | --- | --- | --- |
+| `"15"` | `3` | `2` | `15` | The loop reaches its next condition check |
+| `"oops"` | `2` | `1` | `15` | `continue` jumps to the condition check |
+| `""` | `1` | `1` | `15` | `break` exits the loop and the script prints the total |
+
+The decrement occurs before either `continue`. Moving it beneath the invalid-input branches would let invalid entries bypass the attempt limit. Every pass either exits on the sentinel (the special value used to stop) or consumes one of the remaining attempts. The `except ValueError` handles a failed conversion, as previewed in [Type Conversion](../Topic-06-type-conversion/01-type-conversion-lecture.md).
+
+### Trace the condition at the edges
+
+If `attempts_left` starts at `0`, Python evaluates the condition before entering the body and prints a total of `0`. If the user types `10`, `20`, and `30`, the total is `60` and the loop exits after the third entry. The condition is evaluated once more after the last accepted entry, when `attempts_left` is `0`.
+
+For a bounded counter, write down the initial value, the stopping condition, and the update before running the program. If the values in a trace repeat and no branch can exit, the loop can run indefinitely. In a terminal, Ctrl+C normally interrupts a running Python script.
+
+**Check your understanding.** Where would you increment a second counter for accepted entries only? Put it with `total_minutes += minutes`, below the early `break` and `continue` statements. Use this placement when practicing the [accumulation and menu exercises](03-while-loops-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problems
 
 Many problems require repetition:

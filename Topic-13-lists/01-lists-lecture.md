@@ -6,6 +6,55 @@
 
 ---
 
+## Worked lesson
+
+### Trace aliases and shallow copies
+
+Suppose a weekly schedule contains a list of sessions for each day. An assignment without a copy shares the entire schedule. A shallow copy gives you a separate outer list that still refers to the same inner lists.
+
+```python
+schedule = [["reading"], ["practice"]]
+alias = schedule
+shallow = schedule.copy()
+
+alias.append(["review"])
+shallow[0].append("notes")
+
+print(schedule)  # [['reading', 'notes'], ['practice'], ['review']]
+print(shallow)   # [['reading', 'notes'], ['practice']]
+```
+
+| Operation | Object that changes | Visible through |
+| --- | --- | --- |
+| `alias.append(["review"])` | The original outer list | `alias` and `schedule` |
+| `shallow[0].append("notes")` | The shared first inner list | All three names |
+
+Use `day.copy()` for each row when both levels should be independent, as in `[day.copy() for day in schedule]`. For deeper structures, consider which levels need independence before reaching for `copy.deepcopy()`. When building a grid, use `[[0] * 3 for _ in range(2)]` to create two separate rows. `[[0] * 3] * 2` repeats the reference to a single row.
+
+### Build a filtered and sorted result
+
+```python
+readings = [18, -1, 21, 18, 0]
+valid_readings = [reading for reading in readings if reading >= 0]
+sorted_readings = sorted(valid_readings)
+
+print(readings)         # [18, -1, 21, 18, 0]
+print(valid_readings)   # [18, 21, 18, 0]
+print(sorted_readings)  # [0, 18, 18, 21]
+
+if valid_readings:
+    average = sum(valid_readings) / len(valid_readings)
+    print(f"Average: {average:.2f}")  # Average: 14.25
+else:
+    print("No valid readings")
+```
+
+The comprehension builds a separate list and preserves the order and duplicates of the accepted values. Sorting returns another list. `valid_readings.sort()` would change the existing list and return `None`, so assigning that return value to `valid_readings` would lose the binding to the list. The emptiness check also prevents dividing by zero if every reading is rejected.
+
+**Check your understanding.** Which variable would show a newly appended row after `shallow.append(["demo"])` in the first script? Only `shallow`, because the outer lists are separate. Then solve [the list copy and nested list exercises](03-lists-exercises.md) and predict each mutation before running it.
+
+---
+
 ## Why This Matters - The Real Problem
 
 Almost every program deals with multiple items:
@@ -459,6 +508,8 @@ for item in items[:]:
 ```python
 items = [1, 2, 3]
 items.append([4, 5])  # [1, 2, 3, [4, 5]]
+
+items = [1, 2, 3]
 items.extend([4, 5])  # [1, 2, 3, 4, 5]
 ```
 

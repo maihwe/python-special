@@ -4,6 +4,8 @@
 
 These exercises teach you to create and manipulate lists. You'll progress from basic creation and access to complex data operations and transformations.
 
+Use the [worked schedule and readings](01-lists-lecture.md#worked-lesson) to trace copies and filtering. [Examples 14–22](02-lists-examples.py) cover searching, copying, comprehensions, nested rows, and statistics.
+
 ---
 
 ## Exercise 1: Create and Access
@@ -119,17 +121,20 @@ Count of 2: 3
 Count of 99: 0
 Index of 3: 2
 Index of 2: 1 (first occurrence)
+99 has no index in this list
 ```
 
 **Concepts:** count(), index(), searching lists
+
+Use `value in items` before calling `.index(value)` when the item may be absent.
 
 ---
 
 ## Exercise 7: List Copy - References vs Copies
 
 **Write a program that:**
-- Shows difference between reference and copy
-- Modifies copy and reference separately
+- Creates an alias and a copy of `[1, 2, 3]`
+- Appends `99` to the copy, inspects the original, then appends `99` through the alias
 - Demonstrates how changes affect each
 
 **Example output:**
@@ -141,12 +146,14 @@ After modifying reference: Original becomes [1, 2, 3, 99]
 
 **Concepts:** Mutability, references, copy(), shallow copy
 
+Repeat the experiment with nested lists. Use the lecture's schedule trace to predict what an append to a shared inner list will change.
+
 ---
 
 ## Exercise 8: Statistics - Sum, Average, Max, Min
 
 **Write a program that:**
-- Reads list of grades
+- Starts with a nonempty list of grades
 - Calculates sum, average, maximum, minimum
 - Displays all statistics
 
@@ -161,21 +168,23 @@ Minimum: 78
 
 **Concepts:** sum(), len(), max(), min(), statistics
 
+For an empty list, display `No grades` before calculating an average, minimum, or maximum.
+
 ---
 
 ## Exercise 9: List Comprehension
 
 **Write a program that:**
 - Demonstrates list comprehensions
-- Transform numbers (square)
-- Filter numbers (even only)
-- Transform strings (uppercase)
+- Squares the numbers from `1` through `5`
+- Filters the even numbers from `1` through `10`
+- Converts `["hello", "world"]` to uppercase
 
 **Example output:**
 ```
 Squares: [1, 4, 9, 16, 25]
 Evens: [2, 4, 6, 8, 10]
-Uppercase: ["HELLO", "WORLD"]
+Uppercase: ['HELLO', 'WORLD']
 ```
 
 **Concepts:** List comprehensions, filtering, transformation
@@ -224,11 +233,11 @@ Column 0 sum: 12
 - Implement custom operations without methods
 - Find max without max() function
 - Reverse without reverse() function
-- Sort bubble sort implementation
+- For bubble sort, compare adjacent items and swap them if they are out of order. Repeat passes until a pass makes no swaps. Test `[3, 1, 1, 2]` and `[]`.
 
 ### Challenge 4: Data Processing
-- Create list of dictionaries (student records)
-- Sort by grade
+- After [Dictionaries](../Topic-14-dictionaries/01-dictionaries-lecture.md), create a list of student records with a `grade` field
+- Sort by grade using a key function after [Functions](../Topic-16-functions/01-functions-lecture.md#pass-a-function-as-a-value)
 - Filter by criteria
 - Calculate class statistics
 

@@ -6,6 +6,68 @@
 
 ---
 
+## Worked lesson
+
+### Reject a bad row and keep the good ones
+
+A report accepts rows containing nonnegative study minutes. The parser knows what a valid duration looks like. The caller decides whether an invalid row stops the job. Keep the exception handler close to the conversion and give the caller enough context to explain the failure.
+
+```python
+class ReadingError(ValueError):
+    """A row contains an invalid study duration."""
+
+
+def parse_minutes(text):
+    try:
+        minutes = int(text)
+    except ValueError as exc:
+        raise ReadingError(f"Expected whole minutes, got {text!r}") from exc
+
+    if minutes < 0:
+        raise ReadingError(f"Minutes must be nonnegative, got {minutes}")
+    return minutes
+
+
+rows = ["20", "oops", "-4", "35"]
+accepted = []
+
+for row_number, row in enumerate(rows, start=1):
+    try:
+        minutes = parse_minutes(row)
+    except ReadingError as exc:
+        print(f"Row {row_number}: {exc}")
+    else:
+        accepted.append(minutes)
+
+print(f"Total: {sum(accepted)} minutes")
+```
+
+```text
+Row 2: Expected whole minutes, got 'oops'
+Row 3: Minutes must be nonnegative, got -4
+Total: 55 minutes
+```
+
+For `"oops"`, `int()` raises `ValueError`. `raise ... from exc` makes that original failure the explicit cause of the `ReadingError`. For `"-4"`, conversion succeeds and the range rule raises the domain error directly. The outer `except` handles the expected bad-row cases. The `else` block runs only when the `try` block succeeds, so only accepted rows are added. A typo such as misspelling `parse_minutes` would raise `NameError` and keep its traceback for diagnosis.
+
+### Find the useful lines in a traceback
+
+Call `parse_minutes("oops")` below the function definition, outside the outer `try`, to see the chained traceback. Exact file paths, line numbers, and source markers depend on how you run it. The messages near the ends of the two traces identify the immediate cause and the context added by the parser.
+
+```text
+ValueError: invalid literal for int() with base 10: 'oops'
+
+The above exception was the direct cause of the following exception:
+
+ReadingError: Expected whole minutes, got 'oops'
+```
+
+Read the exception type and message at the bottom, then look up to the nearest frame from your own code. In a chained traceback, also read the earlier exception to see what failed inside your function. Use `with` for file cleanup. For resources without a context manager, use `finally` to run cleanup whether the operation succeeds or raises.
+
+**Check your understanding.** What should happen if the job requires all rows to be accepted? Let `ReadingError` propagate or add row context and re-raise it. Write the report only after the entire batch succeeds. Compare that behavior with the skip-and-report strategy in [the exception exercises](03-error-handling-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Without error handling, programs crash on unexpected input:

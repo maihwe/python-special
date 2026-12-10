@@ -1,4 +1,4 @@
-cdd# Topic 10: Logical Operators - Elaborate Examples
+# Topic 10: Logical Operators - Elaborate Examples
 # Comprehensive examples of combining conditions with and, or, not
 
 # ============================================================================

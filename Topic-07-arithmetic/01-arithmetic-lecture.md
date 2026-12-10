@@ -1,5 +1,52 @@
 # Topic 7: Arithmetic - Detailed Mental Models (Expanded)
 
+## Worked lesson
+
+### Calculate how many cartons to prepare
+
+Each carton holds six jars. One question asks how many cartons can be filled completely. A second question asks how many cartons are needed to ship every jar. Start with the quotient and the remainder.
+
+```python
+jars = 17
+capacity = 6
+full_cartons, leftover_jars = divmod(jars, capacity)
+cartons_to_ship = (jars + capacity - 1) // capacity
+
+print(full_cartons, leftover_jars)   # 2 5
+print(cartons_to_ship)               # 3
+print(full_cartons * capacity + leftover_jars == jars)  # True
+```
+
+`divmod(jars, capacity)` gives the same two values as `jars // capacity` and `jars % capacity`. With a positive capacity, the remainder is always between `0` and `capacity - 1`. Adding `capacity - 1` before floor division counts one extra carton exactly when there is a remainder. The formula assumes a nonnegative count and a capacity greater than zero.
+
+| Jars | Full cartons | Leftover jars | Cartons to ship |
+| --- | --- | --- | --- |
+| `0` | `0` | `0` | `0` |
+| `1` | `0` | `1` | `1` |
+| `12` | `2` | `0` | `2` |
+| `13` | `2` | `1` | `3` |
+
+Floor division goes toward negative infinity. `-7 // 3` is `-3`, `-7 % 3` is `2`, and `3 * -3 + 2` gives `-7`. Converting `-7 / 3` to `int` gives `-2` because `int` truncates toward zero. A zero divisor raises `ZeroDivisionError` for `/`, `//`, and `%`.
+
+### Match the number representation to the calculation
+
+```python
+from math import isclose
+
+print(0.1 + 0.2 == 0.3)                            # False
+print(isclose(0.1 + 0.2, 0.3))                     # True
+print(isclose(0.0000000002, 0.0, abs_tol=1e-9))      # True
+
+price_cents = 199
+total_cents = 3 * price_cents
+dollars, cents = divmod(total_cents, 100)
+print(f"${dollars}.{cents:02d}")                   # $5.97
+```
+
+Use a tolerance when slight differences in approximate measurements are acceptable. Near zero an absolute tolerance specifies how large an error you will accept in the same units as the measurement. Integer cents preserve exact results for whole-cent addition and multiplication. A percentage discount can create a fraction of a cent, so a real checkout also needs a stated rounding rule. The `decimal` module can represent decimal text exactly when constructed from a string such as `Decimal("1.99")`.
+
+**Check your understanding.** If you plan to ship `12` jars, why would `jars // capacity + 1` return one carton too many? There are no leftover jars. Also try the average in [the arithmetic exercises](03-arithmetic-exercises.md) with a single reading and decide what the result should be when there are zero readings.
+
 ## Mental Model 1: What Are Operators? (The Tool Model) — EXPANDED
 
 An **operator** is not just a symbol. It's an instruction to Python that says: "Take these values and perform a specific computation."
@@ -221,7 +268,7 @@ speed = distance / time  # 50 km/h
 ```
 
 **Critical distinction:**
-In Python 3, `/` **always** produces a float (decimal number), even if the result is whole:
+With ordinary `int` or `float` operands, `/` produces a float, even when the result is a whole number:
 
 ```python
 10 / 2 = 5.0    # Not 5 — it's 5.0!
@@ -575,7 +622,7 @@ This is a critical conceptual difference that confuses many programmers.
 10 / 4 = 2.5     # Exact
 ```
 
-Notice: The result is always a **float** (has a decimal point), even if the answer is mathematically whole.
+These divisions use integers and produce floating-point results, including when the answer is mathematically whole.
 
 **Integer division (//):** Gives the number of complete groups, discarding the remainder.
 

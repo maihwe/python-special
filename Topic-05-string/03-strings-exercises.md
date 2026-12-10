@@ -1,15 +1,17 @@
-# Topic 4: Strings - Exercises
+# Topic 5: Strings - Exercises
 
 ## Overview
 
 These exercises build from simple character access to complex string manipulation. Each exercise uses real-world scenarios where text processing is essential.
+
+Use the [inventory line walkthrough](01-strings-lecture.md#worked-lesson) and [Examples 1–15 and 23](02-strings-examples.py) for slicing, changing case, searching, and splitting. Exercises 8–10 include follow-ups that build on [If/Else](../Topic-09-if-else/01-if-else-lecture.md) and [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md).
 
 ---
 
 ## Exercise 1: Character Access and Slicing
 
 **Write a program that:**
-- Asks the user for a word
+- Asks the user for a nonempty word
 - Displays the first character
 - Displays the last character
 - Displays the entire word reversed
@@ -48,16 +50,15 @@ Formatted name: John Smith
 
 **Write a program that:**
 - Asks the user for an email address
-- Checks if it contains "@" and "."
-- Extracts username and domain
-- Displays validation result
+- Extracts username and domain from a supplied example with exactly one `@`
+- Prints whether the domain contains a dot
 
 **Example interaction:**
 ```
 Enter email: alice@example.com
-✓ Valid email format
 Username: alice
 Domain: example.com
+Domain contains a dot: True
 ```
 
 **Concepts:** Substring search (`in`), `find()`, string slicing
@@ -83,13 +84,13 @@ Number of words: 3
 
 ---
 
-## Exercise 5: Word Replacement
+## Exercise 5: Text Replacement
 
 **Write a program that:**
 - Asks for a sentence
 - Asks for a word to replace
 - Asks for the replacement word
-- Displays the modified sentence
+- Displays the modified sentence. Use `.replace()` to substitute every occurrence of the supplied text, including a match inside a longer word.
 
 **Example interaction:**
 ```
@@ -122,16 +123,16 @@ Count: 3
 
 ---
 
-## Exercise 7: CSV Parser
+## Exercise 7: Split a Comma-Delimited Record
 
 **Write a program that:**
-- Asks for a comma-separated line (like: Alice,25,Engineer)
+- Asks for four comma-separated fields in the order name, age, job, city. Assume the fields contain no commas or quoting.
 - Splits it into fields
 - Displays each field separately
 
 **Example interaction:**
 ```
-Enter CSV line: Alice,25,Engineer,Boston
+Enter record: Alice,25,Engineer,Boston
 Name: Alice
 Age: 25
 Job: Engineer
@@ -140,19 +141,17 @@ City: Boston
 
 **Concepts:** `.split()`, indexing lists, string parsing
 
+For quoted fields such as `"Smith, Alice"`, use the `csv` module in [File I/O](../Topic-17-file-io/01-file-io-lecture.md#worked-lesson).
+
 ---
 
 ## Exercise 8: Password Strength Checker
 
 **Write a program that:**
-- Asks for a password
-- Checks:
-  - Length >= 8 characters
-  - Contains at least one digit
-  - Contains at least one uppercase letter
-- Displays overall strength
+- Reads a sample string and displays its length and whether the length is at least eight characters
+- After [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md), tests individual characters with `.isdigit()` and `.isupper()`. Display `STRONG` only when the length, digit, and uppercase checks all pass.
 
-**Example interaction:**
+**Example interaction after the follow-up:**
 ```
 Enter password: MyPass123
 ✓ Length OK (9 characters)
@@ -168,12 +167,12 @@ Password Strength: STRONG
 ## Exercise 9: Text Statistics
 
 **Write a program that:**
-- Asks the user for a sentence
+- Asks the user for a sentence with at least one word
 - Calculates and displays:
   - Total characters
   - Number of words
   - Average word length
-  - Most common letter (count)
+- After [Dictionaries](../Topic-14-dictionaries/01-dictionaries-lecture.md#worked-lesson), count characters that satisfy `.isalpha()` and report the most common letter. If counts tie, report the first of those letters in alphabetical order.
 
 **Example interaction:**
 ```
@@ -192,22 +191,24 @@ Letter 'l' appears: 3 times
 
 **Write a comprehensive program that:**
 - Asks for an email address
-- Validates basic format (has @ and .)
+- Checks a simplified rule. Require exactly one `@`, a nonempty username, and nonempty parts on both sides of the final dot in the domain.
 - Extracts username, domain name, and TLD
 - Creates a formatted display
 
 **Example interaction:**
 ```
-Enter email: john.doe@example.com
+Enter email: john.doe@mail.example.com
 Analysis:
   Username: john.doe
-  Domain: example.com
-  Domain name: example
+  Domain: mail.example.com
+  Domain name: mail.example
   TLD: com
-  ✓ Valid format (has @ and .)
+  ✓ Passes the simple format check
 ```
 
 **Concepts:** `.find()`, `.split()`, string slicing, method chaining
+
+Use `rsplit(".", 1)` on the domain so a dot in a subdomain stays in the domain name. Use a conditional to handle an address that fails the checks before unpacking its fields.
 
 ---
 
@@ -221,14 +222,14 @@ Output: Python World Hello
 ```
 
 ### Challenge 2: Acronym Generator
-Ask for a sentence. Generate an acronym from first letters.
+After [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md), split a sentence into words and collect their uppercase first letters.
 ```
 Input: Python Is Great
 Output: PIG
 ```
 
 ### Challenge 3: Text Cipher
-Ask for text. Create a simple cipher by replacing each letter with the next in alphabet.
+After For Loops, replace each lowercase ASCII letter with the next one in `"abcdefghijklmnopqrstuvwxyz"`, wrapping `z` to `a`. Preserve other characters. Test both `abc` and `z a`.
 ```
 Input: abc
 Output: bcd
@@ -241,10 +242,10 @@ Ask for first and last name. Create usernames (variations with different formats
 
 ## Tips for Success
 
-1. **Remember immutability:** String methods don't change the original; they return new strings
+1. A string transformation such as `.lower()` returns text. A query such as `.count()` returns information about the text. Store the result you need.
 2. **Use f-strings:** They make output clearer: `f"The answer is {value}"`
 3. **Test edge cases:** What if string is empty? What if no match found?
-4. **Chain methods:** You can use `.split().lower().replace(...)` etc.
+4. Chain string transformations such as `.strip().lower().replace(...)`. Call `.split()` when you are ready for a list of pieces.
 5. **Use online resources:** String documentation is your friend
 
 ---

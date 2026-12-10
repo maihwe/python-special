@@ -492,12 +492,15 @@ print("Example 24: Recursion")
 print("-" * 50)
 
 def factorial(n):
-    if n <= 1:
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    if n == 0:
         return 1
     return n * factorial(n - 1)
 
 print(f"factorial(5) = {factorial(5)}")
 print(f"factorial(3) = {factorial(3)}")
+print(f"factorial(0) = {factorial(0)}")
 
 def countdown(n):
     if n <= 0:

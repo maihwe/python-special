@@ -4,6 +4,8 @@
 
 These exercises teach you to iterate over sequences with for loops. You'll progress from simple iteration to transforming data and using list comprehensions.
 
+Use the [worked day report](01-for-loops-lecture.md#worked-lesson) for `enumerate()` and `zip()`. [Examples 7–11, 18–21, and 25](02-for-loops-examples.py) cover accumulation, tracking a maximum, numbered rows, filtering, and paired iteration.
+
 ---
 
 ## Exercise 1: Simple Iteration
@@ -86,7 +88,7 @@ Sum: 150
 ## Exercise 5: Find Maximum
 
 **Write a program that:**
-- Creates list of numbers
+- Creates a nonempty list of numbers and initializes the running maximum to its first element
 - Finds maximum using for loop
 - Displays max value
 
@@ -97,6 +99,8 @@ Maximum: 89
 ```
 
 **Concepts:** Comparison in loops, tracking maximum
+
+Also test `[-5, -2, -9]`. The maximum is `-2`, which catches an accumulator initialized to zero.
 
 ---
 
@@ -174,18 +178,18 @@ Squared: [1, 4, 9, 16, 25]
 
 **Write a program that:**
 - Creates list using list comprehension
-- Filters items in one line
-- Demonstrates efficiency
+- Filters items and doubles the values that pass
+- Verifies that the loop and comprehension produce the same list
 
 **Example:**
-```
-# Traditional way (10 lines)
+```python
+# Loop version
 result = []
 for x in [1, 2, 3, 4, 5]:
     if x > 2:
         result.append(x * 2)
 
-# Comprehension way (1 line)
+# Comprehension version
 result = [x * 2 for x in [1, 2, 3, 4, 5] if x > 2]
 # Result: [6, 8, 10]
 ```
@@ -201,9 +205,10 @@ result = [x * 2 for x in [1, 2, 3, 4, 5] if x > 2]
 - Use zip() to iterate both together
 - Perform operation on pairs
 - Example: combine first names and last names
+- Use `zip(..., strict=True)` as in the lecture. Try unequal lengths and observe when iteration raises `ValueError`.
 
 ### Challenge 2: Matrix Operations
-- Create 3x3 matrix (list of lists)
+- Create a 3×3 matrix as in [Lists](../Topic-13-lists/01-lists-lecture.md#worked-lesson)
 - Use nested loops to process all elements
 - Calculate row sums, column sums, or diagonal
 - Display results formatted

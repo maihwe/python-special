@@ -4,6 +4,8 @@
 
 These exercises teach you to use try/except/finally blocks, handle different exception types, and write robust, defensive programs that recover from errors gracefully.
 
+Use the [worked row parser and traceback](01-error-handling-lecture.md#worked-lesson) to separate conversion, validation, and error reporting. [Examples 2, 4–8, 16, and 19–22](02-error-handling-examples.py) show specific handlers, cleanup, fallback, retry, and per-item recovery.
+
 ---
 
 ## Exercise 1: Basic Try/Except
@@ -28,7 +30,7 @@ Using default: 0
 ## Exercise 2: Multiple Exception Types
 
 **Write a program that:**
-- Attempts multiple operations
+- Attempts each operation in a separate `try` block, or runs each in its own function call inside a loop. Once a statement raises, Python skips the rest of that `try` block.
 - Catches different exception types
 - Handles each type differently
 - Shows specific error messages
@@ -47,10 +49,9 @@ Dividing by 0: ZeroDivisionError caught
 ## Exercise 3: Finally Clause
 
 **Write a program that:**
-- Opens a file for reading
-- Attempts to process content
-- Uses finally to ensure file closes
-- Shows execution flow
+- Creates a practice file with the text `123` and opens it for reading
+- Tries to convert the contents to an integer and closes the file in `finally`
+- Runs again with `oops` as the file contents, catches the conversion error, and verifies that `file.closed` is `True` in both runs
 
 **Example:**
 ```
@@ -68,7 +69,7 @@ Done!
 
 **Write a program that:**
 - Attempts conversion
-- Has except block (not triggered)
+- Has an `except ValueError` block for invalid text
 - Has else block (runs on success)
 - Shows both paths
 
@@ -90,7 +91,7 @@ Failed to convert
 
 **Write a program that:**
 - Repeatedly asks for input
-- Validates input
+- Accepts whole-number ages from `0` through `150`
 - Catches ValueError on invalid input
 - Continues until valid
 - Shows final result
@@ -100,7 +101,7 @@ Failed to convert
 Enter age: abc
 Invalid: Not a number!
 Enter age: -5
-Invalid: Age must be positive!
+Invalid: Age must be from 0 to 150!
 Enter age: 25
 Valid: Age is 25
 ```
@@ -112,15 +113,15 @@ Valid: Age is 25
 ## Exercise 6: Raising Custom Exceptions
 
 **Write a program that:**
-- Defines custom exception class
-- Validates data with custom exception
+- Defines `RegistrationError` as a subclass of `ValueError`
+- Raises it when a sample registration value is shorter than eight characters
 - Catches and handles custom exception
 - Shows error message
 
 **Example:**
 ```
 Creating account...
-ValueError: Password too short!
+RegistrationError: Password too short!
 Invalid registration data
 ```
 
@@ -149,8 +150,8 @@ Process []: ValueError: Empty list!
 ## Exercise 8: Graceful Degradation
 
 **Write a program that:**
-- Attempts to load configuration from file
-- Uses defaults if file missing
+- Reads a JSON object from `config.json` when present. Try `{"debug": false, "port": 9000}`.
+- Uses `{"debug": True, "port": 8000}` when opening the file raises `FileNotFoundError`
 - Shows both paths
 - Demonstrates fallback behavior
 
@@ -159,7 +160,7 @@ Process []: ValueError: Empty list!
 Loading config.json...
 File not found!
 Using default configuration
-Config: {debug: True, port: 8000}
+Config: {'debug': True, 'port': 8000}
 ```
 
 **Concepts:** Error handling, graceful fallbacks
@@ -191,16 +192,16 @@ Valid: [10, 20, 30]
 
 **Write a program that:**
 - Opens file with with statement
-- Demonstrates automatic closing
-- Shows that file closes even on error
-- Explains advantage over try/finally
+- Uses `int(file.read())` with a known test file to demonstrate a runtime error inside `with`
+- Catches `ValueError` outside `with` and checks that `file.closed` is `True`
+- Explains how the `with` block performs the same cleanup as the `finally` block in Exercise 3
 
 **Example:**
 ```
 With statement opens file
-Process content
-File auto-closes
-Versus manual close in finally
+Processing content
+Caught ValueError
+File closed: True
 ```
 
 **Concepts:** With statement, resource management, context managers
@@ -229,7 +230,7 @@ Versus manual close in finally
 - Implement function with retry logic
 - Attempt operation up to N times
 - Log each attempt
-- Use exponential backoff (wait longer each time)
+- Catch only a simulated temporary failure, as in Example 19. Use delays of `1`, `2`, and `4` seconds between attempts for a four-attempt limit. In a test, record the requested delays instead of sleeping.
 - Give up after max retries
 - Return result or None
 

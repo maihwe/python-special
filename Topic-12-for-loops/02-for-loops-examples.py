@@ -391,6 +391,13 @@ print("-" * 50)
 names = ["Alice", "Bob", "Charlie"]
 scores = [85, 92, 78]
 
-for name, score in zip(names, scores):
+for name, score in zip(names, scores, strict=True):
     print(f"{name}: {score}")
+
+short_scores = [85, 92]
+print(f"Default zip with a missing score: {list(zip(names, short_scores))}")
+try:
+    list(zip(names, short_scores, strict=True))
+except ValueError:
+    print("Strict zip rejects inputs of different lengths.")
 

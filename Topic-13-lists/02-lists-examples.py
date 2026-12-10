@@ -303,6 +303,14 @@ print(f"  Original: {original}")
 print(f"  Copy: {copy}")
 print()
 
+tasks = [["read"], ["practice"]]
+shallow = tasks.copy()
+shallow.append(["review"])
+shallow[0].append("take notes")
+print(f"Original with a shared inner list: {tasks}")
+print(f"Shallow copy with a separate outer list: {shallow}")
+print()
+
 # ============================================================================
 # EXAMPLE 17: Slice Copy
 # ============================================================================

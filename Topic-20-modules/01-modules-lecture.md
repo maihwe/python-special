@@ -6,6 +6,63 @@
 
 ---
 
+## Worked lesson
+
+### Build a package with an importable function and a runnable entry point
+
+Create this layout in a practice folder named `module_demo`. Use an empty `__init__.py` to make `study_log` a regular package. The reporting calculation lives in `report.py`, and `__main__.py` controls the command-line output.
+
+```text
+module_demo/
+└── study_log/
+    ├── __init__.py
+    ├── __main__.py
+    └── report.py
+```
+
+Save the calculation in `study_log/report.py`.
+
+```python
+def total_minutes(sessions):
+    return sum(sessions)
+```
+
+Save the entry point in `study_log/__main__.py`.
+
+```python
+from .report import total_minutes
+
+
+def main():
+    print(f"Total: {total_minutes([15, 30])} minutes")
+
+
+if __name__ == "__main__":
+    main()
+```
+
+Run these commands in `module_demo`, the directory containing `study_log`. Here `python` means the Python 3 command that works on your system.
+
+```sh
+python -c "import study_log.report"
+python -c "from study_log.report import total_minutes; print(total_minutes([10, 20]))"
+python -m study_log
+```
+
+The first command completes without output. The second prints `30`. The third prints `Total: 45 minutes`. Python executes top-level module code on import, including the `def` statement that defines `total_minutes`. The function body runs when a caller invokes it. `python -m study_log` finds the package and runs `study_log/__main__.py` with package context, so `from .report` resolves to `study_log.report`.
+
+### Diagnose an import using the command and the path
+
+| Symptom | What to check |
+| --- | --- |
+| `ModuleNotFoundError: No module named 'study_log'` | For this uninstalled exercise, run `python -m study_log` from the parent of `study_log` |
+| `ImportError: attempted relative import with no known parent package` | Use `python -m study_log` to run the package with its import context |
+| `AttributeError` on an unexpected module | Check the filename Python imported. `python -c "import json; print(json.__file__)"` reveals whether it picked up a local `json.py` |
+
+**Check your understanding.** What happens when another module imports `study_log.__main__`? Python defines `main`, and the guard only calls it when `__name__` equals `"__main__"`. Try the [entry-point and package structure exercises](03-modules-exercises.md) before building an installable distribution in [Packaging and Publishing](../Topic-23-packaging/01-packaging-lecture.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Without modules, all code lives in one file:
@@ -77,7 +134,7 @@ from game import run_game
 
 ## Mental Model 1: What Is a Module? (The File Model)
 
-A **module** is a Python file.
+A module has its own namespace. Many modules are defined in a single `.py` file. Python also provides built-in and extension modules that have other implementations.
 
 ```
 player.py  → module named "player"
@@ -109,7 +166,7 @@ player.attack()
 player.MAX_HEALTH
 ```
 
-**Module = one file:**
+**File-based modules**
 ```
 my_project/
   │
@@ -433,21 +490,12 @@ Package:   Structured as package with __init__.py
   ↓
 Published: Upload to PyPI (Python Package Index)
   ↓
-Installed: pip install my_module
+Installed: python -m pip install my-distribution
   ↓
-Imported:  import my_module (works anywhere!)
+Imported:  import my_module with that interpreter
 ```
 
-**Making code shareable:**
-
-```
-1. Organize into package
-2. Write setup.py
-3. Create README
-4. Tag version
-5. Upload to PyPI
-6. Others: pip install your_package
-```
+For a new distribution, declare its build backend and project metadata in `pyproject.toml`. Build a wheel and a source distribution, then install the wheel in a clean environment to verify it. [Packaging and Publishing](../Topic-23-packaging/01-packaging-lecture.md) walks through these steps and explains how the distribution name used by `pip` relates to the package name used by `import`.
 
 ---
 
@@ -480,21 +528,7 @@ datetime.now()  # Still clear, less typing
 
 **The question:** What does `__init__.py` do?
 
-**The answer:**
-```python
-# Marks directory as package
-game/
-  __init__.py  ← Makes game a package
-
-# Without it:
-from game.player import Player  # Fails!
-
-# With it:
-from game.player import Player  # Works!
-
-# Python 3.3+ can skip it (namespace packages)
-# But best practice: always include it
-```
+An `__init__.py` file marks a directory as a regular package. It can be empty or define a small public API. Python runs its top-level code when the package loads. A namespace package can span directories and can omit `__init__.py`. Use a regular package for the exercises here.
 
 ### Confusion 3: "Circular Imports"
 
@@ -557,19 +591,7 @@ from ..models import Player  # Parent package
 
 **The question:** Why can't Python find my module?
 
-**The answer:**
-```python
-# module.py is in /home/user/project/
-# But you're running from different directory
-
-# Add to path before import:
-import sys
-sys.path.append("/home/user/project")
-import module  # Now works
-
-# Better: Run from correct directory
-# Or use proper package structure
-```
+For an uninstalled package, start `python -m package_name` from the directory containing that package. For an installed package, check that the interpreter you are running is the one that installed the distribution. `python -m pip --version` and `python -c "import sys; print(sys.executable)"` show the interpreter and installer involved.
 
 ---
 
@@ -587,11 +609,10 @@ import player
 1. Check if already in sys.modules
    └─ If yes: Use cached version
 
-2. Search for player.py
-   └─ Check current directory
-   └─ Check PYTHONPATH
-   └─ Check standard library
-   └─ Check site-packages
+2. Find the module
+   └─ Import finders handle built-in, frozen, and path-based modules
+   └─ Path-based imports consult sys.path, which usually starts with the script
+      directory for a file or the working directory for -m or -c
 
 3. Execute entire player.py file
    └─ Creates module object
@@ -662,7 +683,7 @@ analysis/
 - Scale to production
 
 **What's next:**
-You've completed the entire Python curriculum!
+Use [Debugging and Testing](../Topic-21-debugging-testing/01-debugging-testing-lecture.md) to verify a module's behavior, then learn to install dependencies and build a distribution.
 
 ---
 

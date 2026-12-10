@@ -1,8 +1,59 @@
-# Topic 5: Type Conversion - Transforming Between Data Types
+# Topic 6: Type Conversion - Transforming Between Data Types
 
 ## Goal
 
 **Learn how to convert data between different types: strings to numbers, numbers to strings, and other transformations. Understand that Python provides explicit conversion functions. Master the concept that different types have different capabilities and representations.**
+
+---
+
+## Worked lesson
+
+### Parse the text, then validate the result
+
+A workshop needs a whole-number group size from `1` to `30`. The text `"-2"` represents an integer, so parsing succeeds. The workshop rejects the value when it checks the allowed range. Treat these as separate steps so the program can give different feedback.
+
+```python
+group_size_text = " 08 "
+
+try:
+    group_size = int(group_size_text)
+except ValueError:
+    print("Enter a whole number.")
+else:
+    if 1 <= group_size <= 30:
+        print(f"Reserved {group_size} places.")
+    else:
+        print("Group size must be from 1 to 30.")
+```
+
+| `group_size_text` | Conversion result | Message |
+| --- | --- | --- |
+| `" 08 "` | `8` | `Reserved 8 places.` |
+| `"-2"` | `-2` | `Group size must be from 1 to 30.` |
+| `"31"` | `31` | `Group size must be from 1 to 30.` |
+| `"8.0"` | `ValueError` | `Enter a whole number.` |
+| `""` | `ValueError` | `Enter a whole number.` |
+
+`int()` accepts surrounding whitespace and a sign on a decimal integer string. Converting a `float` to `int` truncates toward zero, so `int(-8.9)` gives `-8`. `int(float("8.9"))` succeeds by truncating the fractional part. For a field that requires a whole-number string, use `int(text)` directly. This example previews [comparisons](../Topic-08-comparison/01-comparisons-lecture.md) and the [try/except syntax](../Topic-18-error-handling/01-error-handling-lecture.md). The `else` of `try` runs only when the conversion succeeds.
+
+### Read a yes-or-no answer
+
+`bool("no")` is `True` because the string contains characters. Handle the accepted words explicitly. Here the program recognizes `yes` and `no` after trimming whitespace and folding case.
+
+```python
+answer = " NO ".strip().casefold()
+
+if answer == "yes":
+    subscribed = True
+    print(subscribed)
+elif answer == "no":
+    subscribed = False
+    print(subscribed)
+else:
+    print("Enter yes or no.")
+```
+
+**Check your understanding.** What does `float("2.50")` produce, and how can you display two decimal places? It produces the numeric value `2.5`. `f"{float('2.50'):.2f}"` produces the display string `"2.50"`. Keep the numeric value available for further calculations. Apply this distinction in [the conversion exercises](03-type-conversion-exercises.md).
 
 ---
 
@@ -557,7 +608,7 @@ print(f"Can vote: {is_adult}")           # True/False
 **What's next:**
 Now you can work with different types. But what if you need to do math?
 
-Topic 6 teaches **Arithmetic** - mathematical operations, operators, and calculations.
+Topic 7 teaches **Arithmetic** - mathematical operations, operators, and calculations.
 
 ---
 

@@ -4,6 +4,8 @@
 
 These exercises teach you to use comparisons for decision-making. You'll progress from simple equality checks to complex multi-condition scenarios.
 
+Use the [locker eligibility walkthrough](01-comparisons-lecture.md#worked-lesson) for exact boundaries. See Sections 2, 4, 6, and 7 of the [companion examples](02-comparisons-examples.py) for operators, chains, string order, and membership.
+
 ---
 
 ## Exercise 1: Simple Equality Check
@@ -32,8 +34,7 @@ Are they equal? False
 
 **Write a program that:**
 - Asks user for two numbers
-- Tests all ordering relationships
-- Displays which is larger, smaller, or equal
+- Tests and displays the six comparisons `>`, `<`, `==`, `!=`, `>=`, and `<=`
 
 **Example output:**
 ```
@@ -41,6 +42,7 @@ First: 10, Second: 7
 10 > 7: True
 10 < 7: False
 10 == 7: False
+10 != 7: True
 10 >= 7: True
 10 <= 7: False
 ```
@@ -52,9 +54,8 @@ First: 10, Second: 7
 ## Exercise 3: String Comparison
 
 **Write a program that:**
-- Asks for two words
-- Compares them alphabetically
-- Shows which comes first
+- Asks for two lowercase English words
+- Compares them lexicographically. Report when the two words are equal.
 
 **Example interaction:**
 ```
@@ -95,7 +96,7 @@ Age: 25
 ## Exercise 5: Grade Assignment
 
 **Write a program that:**
-- Asks for a test score
+- Asks for a whole-number test score in the range `0` through `100`
 - Assigns grade based on ranges
 - A: 90-100, B: 80-89, C: 70-79, D: 60-69, F: below 60
 
@@ -121,13 +122,14 @@ Grade: F
 - Asks for a password
 - Checks if it meets requirements:
   - At least 8 characters long
-  - Not a common password
+- Absent from the example list `["password", "12345678", "qwerty123"]`
 - Reports each check
 
 **Example interaction:**
 ```
 Password: hello
 Length >= 8: False ✗
+Not forbidden: True ✓
 Valid: NO (too short)
 
 Password: mypassword123
@@ -167,7 +169,7 @@ Valid: False ✗ (below 0)
 ## Exercise 8: Login System
 
 **Write a program that:**
-- Stores correct username and password
+- Stores `"alice"` and `"secret123"` as the toy program's correct username and password
 - Asks user for credentials
 - Compares with stored values (case-sensitive)
 - Reports login success or failure
@@ -217,12 +219,12 @@ Credit score: 720
 ## Exercise 10: Inventory Status
 
 **Write a program that:**
-- Asks for item stock level and minimum threshold
+- Asks for the item name, stock level, and minimum threshold
 - Reports status:
   - "REORDER" if stock < minimum
   - "LOW" if minimum <= stock < minimum * 1.5
   - "OK" if stock >= minimum * 1.5
-- Test with multiple items
+- Runs once per item. In separate runs, test stock levels `9`, `10`, and `15` with a minimum of `10`.
 
 **Example interaction:**
 ```
@@ -230,6 +232,11 @@ Item: Widget
 Stock: 5
 Minimum: 10
 Status: REORDER
+
+Item: Cable
+Stock: 10
+Minimum: 10
+Status: LOW
 
 Item: Gadget
 Stock: 15

@@ -1,5 +1,6 @@
-# PYTHON FOR BEGINNERS: COMPLETE DEEP CURRICULUM
-## All 19 Topics in One Comprehensive Guide
+# Python for Beginners — Consolidated Guide
+
+Use this guide to review the course concepts. For worked lessons, runnable examples, and exercises across all 23 topics, follow the [course index](START-HERE-INDEX.md).
 
 ---
 
@@ -332,96 +333,27 @@ Now:
 
 ## The Mental Model: What Is a Variable?
 
-Imagine a filing cabinet:
-
-```
-┌─────────────────┐
-│ FILE CABINET    │
-├─────────────────┤
-│ [Drawer A]      │  ← contains: 85
-│ midterm_score   │
-├─────────────────┤
-│ [Drawer B]      │  ← contains: 92
-│ final_score     │
-├─────────────────┤
-│ [Drawer C]      │  ← contains: 88
-│ project_score   │
-└─────────────────┘
-```
-
-In Python:
-- The **drawer** is the variable
-- The **label on the drawer** is the variable name
-- The **data inside** is the value
+A Python variable is a name bound to an object. Calling `print(midterm)` looks up the name `midterm` and prints the value it currently refers to.
 
 ```python
 midterm = 85
+first_score = midterm
+midterm = 90
+
+print(first_score)  # 85
+print(midterm)      # 90
 ```
 
-This means:
-- Create a drawer labeled `midterm`
-- Put the number `85` inside
-- Remember this association
+After the second line, both names refer to `85`. The third line binds `midterm` to `90`. The saved name `first_score` still refers to `85`.
 
-Later, when you use `midterm`, Python:
-1. Looks up the label `midterm`
-2. Finds the drawer with that label
-3. Retrieves the value inside
-4. Uses it
-
-```python
-midterm = 85
-print(midterm)  # Python looks up midterm, finds 85, prints it
+```text
+Before reassignment             After reassignment
+midterm ─────┐                  midterm ────────> 90
+             ├─> 85
+first_score ─┘                  first_score ────> 85
 ```
 
-## The Mental Model: Memory - Where Do Variables Actually Live?
-
-This is crucial for understanding how computers work.
-
-Your computer has **RAM** (Random Access Memory). Think of it as a massive spreadsheet:
-
-```
-ADDRESS    VALUE
-0000:      [empty]
-0001:      [empty]
-0002:      85        ← This is where midterm lives
-0003:      92        ← This is where final lives
-0004:      88        ← This is where project lives
-0005:      [empty]
-...
-```
-
-When you write:
-```python
-midterm = 85
-```
-
-Python does this:
-1. Finds an empty spot in memory (let's say address 0002)
-2. Stores the value 85 there
-3. **Remembers the association**: the name "midterm" points to address 0002
-
-When you use `midterm`:
-```python
-print(midterm)
-```
-
-Python:
-1. Looks up what address "midterm" points to (0002)
-2. Retrieves the value at that address (85)
-3. Uses it
-
-**Why does this matter?**
-
-Because you're not just writing code—you're organizing the computer's memory. Understanding this prevents bugs:
-
-```python
-midterm = 85
-midterm = 90  # Overwrites the old value (85) with 90
-print(midterm)  # Prints 90
-```
-
-The old value (85) is lost. The memory location now holds 90.
+The same rule applies to a list. Two names can refer to the same list and both can see an item added to it. Reassignment changes a binding, while adding an item changes the list itself. [Variables lecture](../Topic-02-variable/01-variables-lecture.md)
 
 ## The Mental Model: Variable Names Are Labels
 
@@ -511,26 +443,20 @@ print(age + name)  # ERROR!
 
 Python has to know what type of data you have to decide how to work with it.
 
-**The variable stores both:**
-1. The value (25)
-2. The type (integer)
+The object has a value and a type. The name refers to the object. `type(age)` inspects the type of the current value.
 
 ## Summary
 
-**Variables are labeled boxes that hold data.**
+Meaningful names let you refer to the same data throughout a calculation.
 
 They solve three problems:
 1. **Reusability** - Use the same data multiple times
 2. **Clarity** - Descriptive names explain what data means
-3. **Maintainability** - Change one place, updates everywhere
+3. **Maintainability** - Update the input once before calculating with it
 
 **Variable names are arbitrary labels** - choose names that make sense.
 
-**Different data types exist** - numbers, text, true/false. Python tracks the type.
-
-**Variables live in memory** - you're organizing the computer's RAM.
-
-**Variables can change** - reassign them to hold new values.
+Each object has a type, such as a number, a string, or a Boolean. Reassignment binds the name to a different object.
 
 ---
 
@@ -723,7 +649,36 @@ This enables interactive programs that work with any user's data.
 
 ---
 
-# TOPIC 4: Strings - Working With Text Data
+# TOPIC 4: Data Types - Choosing a Representation
+
+The type of a value determines which operations it supports. Choose the type that preserves the meaning of the data.
+
+| Value | Type | Intended use |
+| --- | --- | --- |
+| `"0042"` | `str` | An identifier that keeps its leading zeros |
+| `42` | `int` | A whole-number count |
+| `2.5` | `float` | An approximate measurement with a fractional part |
+| `True` | `bool` | A yes-or-no flag |
+| `None` | `NoneType` | A missing value |
+
+```python
+print(42 + 1)            # 43
+print("0042" + "1")      # 00421
+print(type(42 / 2))      # <class 'float'>
+print(type(42 // 2))     # <class 'int'>
+
+recorded_score = 0
+print(bool(recorded_score))      # False
+print(recorded_score is None)    # False
+```
+
+The `+` operator adds two integers and concatenates two strings. With integer operands, `/` produces a floating-point result and `//` produces an integer floor quotient. For a field that can be missing, `is None` distinguishes a missing value from a measured zero.
+
+Use `type(value)` to inspect the exact type and `isinstance(value, expected_type)` to accept that type and its subclasses. Since `bool` is a subclass of `int`, `isinstance(True, int)` is true. If an integer field should exclude Boolean flags, check for the exact `int` type. [Data Types lecture](../Topic-04-data-types/01-data-types-lecture.md)
+
+---
+
+# TOPIC 5: Strings - Working With Text Data
 
 ## Why This Matters
 
@@ -868,7 +823,7 @@ Strings are sequences of characters. You can:
 
 ---
 
-# TOPIC 5: Type Conversion - Changing Data Types
+# TOPIC 6: Type Conversion - Changing Data Types
 
 ## Why This Matters
 
@@ -944,7 +899,7 @@ Essential for working with user input as numbers.
 
 ---
 
-# TOPIC 6: Arithmetic - Mathematical Operations
+# TOPIC 7: Arithmetic - Mathematical Operations
 
 ## Why This Matters
 
@@ -1005,7 +960,7 @@ Compound assignment shortcuts: +=, -=, *=, /=
 
 ---
 
-# TOPIC 7: Comparisons - Testing Conditions
+# TOPIC 8: Comparisons - Testing Conditions
 
 ## Why This Matters
 
@@ -1069,7 +1024,7 @@ These are foundational for making decisions in programs.
 
 ---
 
-# TOPIC 8: If/Else - Making Decisions
+# TOPIC 9: If/Else - Making Decisions
 
 ## Why This Matters
 
@@ -1153,7 +1108,7 @@ Indentation defines what belongs to if/else.
 
 ---
 
-# TOPIC 9: Logical Operators - Combining Conditions
+# TOPIC 10: Logical Operators - Combining Conditions
 
 ## Why This Matters
 
@@ -1239,7 +1194,7 @@ These enable complex decision logic.
 
 ---
 
-# TOPIC 10: While Loops - Repeating Code
+# TOPIC 11: While Loops - Repeating Code
 
 ## Why This Matters
 
@@ -1327,7 +1282,7 @@ Essential for repeating operations.
 
 ---
 
-# TOPIC 11: For Loops - Controlled Repetition
+# TOPIC 12: For Loops - Controlled Repetition
 
 ## Why This Matters
 
@@ -1414,7 +1369,7 @@ break and continue control flow.
 
 ---
 
-# TOPIC 12: Lists - Storing Multiple Values
+# TOPIC 13: Lists - Storing Multiple Values
 
 ## Why This Matters
 
@@ -1533,7 +1488,7 @@ Essential for working with collections of data.
 
 ---
 
-# TOPIC 13: Dictionaries - Key-Value Storage
+# TOPIC 14: Dictionaries - Key-Value Storage
 
 ## Why This Matters
 
@@ -1641,7 +1596,7 @@ Dictionaries are clearer than lists for labeled data.
 
 ---
 
-# TOPIC 14: Tuples & Sets - Specialized Collections
+# TOPIC 15: Tuples & Sets - Specialized Collections
 
 ## Why This Matters
 
@@ -1737,7 +1692,7 @@ Each solves specific problems.
 
 ---
 
-# TOPIC 15: Functions - Reusable Code Blocks
+# TOPIC 16: Functions - Reusable Code Blocks
 
 ## Why This Matters
 
@@ -1870,7 +1825,7 @@ Functions make code DRY (Don't Repeat Yourself).
 
 ---
 
-# TOPIC 16: File I/O - Reading and Writing Files
+# TOPIC 17: File I/O - Reading and Writing Files
 
 ## Why This Matters
 
@@ -1956,7 +1911,7 @@ Essential for persistent data.
 
 ---
 
-# TOPIC 17: Error Handling - Robust Programs
+# TOPIC 18: Error Handling - Robust Programs
 
 ## Why This Matters
 
@@ -2042,7 +1997,7 @@ Makes programs robust.
 
 ---
 
-# TOPIC 18: OOP Basics - Objects and Classes
+# TOPIC 19: OOP Basics - Objects and Classes
 
 ## Why This Matters
 
@@ -2146,7 +2101,7 @@ OOP organizes complex programs.
 
 ---
 
-# TOPIC 19: Modules - Organizing Code
+# TOPIC 20: Modules - Organizing Code
 
 ## Why This Matters
 
@@ -2253,17 +2208,18 @@ Professional organization.
 
 ---
 
-# END OF COMPLETE CURRICULUM
+# TOPIC 21: Debugging and Testing
 
-**You now have all 19 topics in one comprehensive file.**
+A bug report needs an input, an expected result, and the actual result. For “at least 20 minutes,” the single input `20` exposes an implementation that uses `> 20`. Inspect the operands with `pdb` or a temporary print, then write a test with the expected result. Keep that test after correcting the code so it catches future regressions. [Debugging and Testing lecture](../Topic-21-debugging-testing/01-debugging-testing-lecture.md)
 
-Each topic includes:
-- Deep mental models
-- Real analogies and examples
-- Common confusion points
-- Step-by-step explanations
-- Connections to future concepts
+---
 
-This is professional-grade Python curriculum focused on **genuine understanding** rather than surface syntax.
+# TOPIC 22: Virtual Environments and Dependencies
 
-Good luck with your learning! 🚀
+Create an isolated environment with `python -m venv .venv`. Install dependencies with that environment's `python -m pip`, then run your script using the same Python. Record dependencies in a requirements file or project metadata and check the setup in a fresh environment. If an import fails after installation, check `sys.executable` and the package's documented import name. [Virtual Environments and Dependencies lecture](../Topic-22-environments-dependencies/01-environments-dependencies-lecture.md)
+
+---
+
+# TOPIC 23: Packaging and Publishing
+
+Declare distribution metadata and the build backend in `pyproject.toml`. Build a source distribution and wheel, then install the wheel in a clean environment. Run the installed command and try the import from outside the source directory. TestPyPI provides an index for practicing the upload workflow. [Packaging and Publishing lecture and sample project](../Topic-23-packaging/01-packaging-lecture.md)

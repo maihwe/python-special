@@ -6,6 +6,80 @@
 
 ---
 
+## Worked lesson
+
+### Give a function a contract and let the caller display the result
+
+For a study report, accept a list of session durations and return two numbers, the number of sessions at or above a minimum and their total minutes. An empty list gives `(0, 0)`. Leave the input list available for the caller to reuse.
+
+```python
+def summarize_sessions(sessions, *, minimum_minutes=20):
+    """Return the count and total minutes of qualifying sessions."""
+    count = 0
+    total = 0
+    for minutes in sessions:
+        if minutes >= minimum_minutes:
+            count += 1
+            total += minutes
+    return count, total
+
+
+sessions = [10, 20, 35]
+count, total = summarize_sessions(sessions)
+print(f"{count} sessions, {total} minutes")                  # 2 sessions, 55 minutes
+print(summarize_sessions(sessions, minimum_minutes=30))     # (1, 35)
+print(summarize_sessions([]))                              # (0, 0)
+```
+
+Each call creates its own `count` and `total`. The `*` in the signature makes `minimum_minutes` keyword-only, so a reader can see what `30` means from the call itself. `return count, total` creates a tuple, and the caller can unpack it. The caller controls whether to print, test, or pass the values to another function. A function that just prints the numbers and reaches the end returns `None`.
+
+Python evaluates a default argument when it runs the function definition. A default list such as `items=[]` would therefore be shared by calls that omit that argument. When each call needs a fresh list, use `items=None` and create a list inside the function if `items is None`.
+
+### Pass a function as a value
+
+```python
+def by_duration(session):
+    name, minutes = session
+    return minutes
+
+
+sessions = [("notes", 15), ("lab", 40), ("review", 20)]
+print(sorted(sessions, key=by_duration))  # [('notes', 15), ('review', 20), ('lab', 40)]
+```
+
+`key=by_duration` passes the function itself to `sorted`. The sort calls it with each entry to obtain that entry's sort key. Writing `by_duration()` would call it immediately and, in this case, raise `TypeError` because no session was supplied. A function that takes another function is called a higher-order function.
+
+### Follow a recursive call to its base case
+
+```python
+def factorial(n):
+    """Return the factorial of a nonnegative integer."""
+    if n < 0:
+        raise ValueError("n must be nonnegative")
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
+
+
+print(factorial(3))  # 6
+```
+
+```text
+factorial(3) waits for 3 * factorial(2)
+factorial(2) waits for 2 * factorial(1)
+factorial(1) waits for 1 * factorial(0)
+factorial(0) returns 1
+factorial(1) returns 1
+factorial(2) returns 2
+factorial(3) returns 6
+```
+
+The base case returns directly. The recursive case moves a step closer to that base case. Each unfinished call retains its own `n` until the inner call returns. This makes the recursion easy to trace on small inputs. A loop or `math.factorial` is suitable for large inputs because Python limits recursion depth.
+
+**Check your understanding.** What would `summarize_sessions([20, 20], minimum_minutes=20)` return? It returns `(2, 40)` because the comparison includes the threshold and each occurrence counts. Then try [the higher-order function and recursion exercises](03-functions-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problem
 
 Without functions, programs become unmaintainable:

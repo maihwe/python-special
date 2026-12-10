@@ -4,6 +4,8 @@
 
 These exercises teach you to use dictionaries for storage and lookup. You'll progress from basic creation and access to complex data operations and transformations.
 
+Use the [worked counts and lookups](01-dictionaries-lecture.md#worked-lesson) for defaults and missing keys. [Examples 15 and 17–23](02-dictionaries-examples.py) cover item iteration, nested records, counting, and building dictionaries from pairs.
+
 ---
 
 ## Exercise 1: Create and Access
@@ -19,6 +21,8 @@ Dictionary: {'name': 'Alice', 'age': 30, 'city': 'Boston', 'job': 'Engineer', 's
 name: Alice
 age: 30
 city: Boston
+job: Engineer
+salary: 100000
 ```
 
 **Concepts:** Dictionary creation, key access
@@ -36,12 +40,15 @@ city: Boston
 **Example output:**
 ```
 grades = {'Alice': 85, 'Bob': 92}
+grades['Alice'] = 85
 grades.get('Alice') = 85
 grades.get('Unknown') = None
 grades.get('Unknown', 0) = 0
 ```
 
 **Concepts:** get() method, safe access, default values
+
+Try `grades['Unknown']` separately to observe `KeyError`. Use the membership check from the worked lesson when a key may be present with a value of `None`.
 
 ---
 
@@ -88,7 +95,7 @@ Final: {'a': 1}
 
 **Write a program that:**
 - Creates dictionary
-- Demonstrates keys(), values(), items()
+- Demonstrates `keys()`, `values()`, and `items()`. Wrap each result in `list()` to display it as shown.
 - Shows all key-value pairs
 - Counts total entries
 
@@ -130,7 +137,7 @@ Average: 85.0
 
 **Write a program that:**
 - Takes text input
-- Counts each character/word
+- Counts each non-whitespace character in the input. For the word-count variation, split the text first as in the lecture.
 - Stores in dictionary
 - Displays counts
 
@@ -154,7 +161,7 @@ Character counts:
 **Write a program that:**
 - Creates nested dictionary structure
 - Accesses nested values
-- Modifies nested data
+- Changes the apple stock to `90` and calculates the total value of both products after the change
 - Displays formatted output
 
 **Example output:**
@@ -163,7 +170,7 @@ Inventory:
   apple: price=$1.50, stock=100
   milk: price=$3.00, stock=50
 Update apple stock to 90
-Total value: $435.00
+Total value: $285.00
 ```
 
 **Concepts:** Nested access, data structures
@@ -181,7 +188,7 @@ Total value: $435.00
 **Example output:**
 ```
 Numbers 1-5 squared: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
-Even squares only: {2: 4, 4: 16}
+Squares of even numbers: {2: 4, 4: 16}
 Doubled: {1: 2, 2: 4, 3: 6, 4: 8, 5: 10}
 ```
 
@@ -192,7 +199,7 @@ Doubled: {1: 2, 2: 4, 3: 6, 4: 8, 5: 10}
 ## Exercise 10: Dictionary Transformation
 
 **Write a program that:**
-- Takes lists of paired data
+- Takes a list of distinct names and a list of scores of the same length
 - Converts to dictionary
 - Transforms dictionary values
 - Shows all stages
@@ -206,6 +213,8 @@ Curved (+5): {'Alice': 90, 'Bob': 97, 'Charlie': 83}
 ```
 
 **Concepts:** Creating dicts from lists, transformations
+
+Pair the two lists with `zip(..., strict=True)` from [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md#worked-lesson).
 
 ---
 

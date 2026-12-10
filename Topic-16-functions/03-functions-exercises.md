@@ -4,6 +4,8 @@
 
 These exercises teach you to define and use functions for code reusability and organization. You'll progress from simple functions to higher-order functions and complex patterns.
 
+Use the [worked function contracts](01-functions-lecture.md#worked-lesson) for return values, keyword arguments, and recursion. [Examples 5, 7, 12, 14–15, and 19–25](02-functions-examples.py) cover unpacking, defaults, scope, variable arguments, callbacks, and recursion.
+
 ---
 
 ## Exercise 1: Simple Function Definition
@@ -30,7 +32,7 @@ square(3) = 9
 
 **Write a program that:**
 - Defines function with 3 parameters
-- Performs calculation with all parameters
+- Calculates `price * quantity` and applies `tax_rate` as a decimal fraction
 - Calls function with different arguments
 - Shows results
 
@@ -38,7 +40,7 @@ square(3) = 9
 ```
 Function: calculate_total(price, quantity, tax_rate)
 calculate_total(10, 5, 0.08) = 54.0
-calculate_total(25, 2, 0.08) = 54.0
+calculate_total(25, 3, 0.04) = 78.0
 ```
 
 **Concepts:** Multiple parameters, calculations
@@ -48,7 +50,7 @@ calculate_total(25, 2, 0.08) = 54.0
 ## Exercise 3: Multiple Return Values
 
 **Write a program that:**
-- Defines function that returns multiple values
+- Defines a function that returns minimum, maximum, and average for a nonempty list of numbers
 - Unpacks returned values
 - Uses returned values in calculations
 - Displays all results
@@ -56,6 +58,7 @@ calculate_total(25, 2, 0.08) = 54.0
 **Example:**
 ```
 Function returns: (min, max, average)
+Input: [1, 2, 3, 4, 5]
 min=1, max=5, average=3.0
 ```
 
@@ -144,7 +147,7 @@ port: 8000
 **Write a program that:**
 - Defines functions to process lists
 - Doubles all values
-- Filters by condition
+- Filters the even values from the original list
 - Transforms data
 
 **Example:**
@@ -163,14 +166,15 @@ Evens: [2, 4]
 **Write a program that:**
 - Defines function that takes function as parameter
 - Applies function to items
-- Uses map/filter/sort
-- Composes operations
+- Passes a function as the `key` to `sorted()` as in the lecture
+- Tries `map()` and `filter()` with functions from the exercise as in Examples 21 and 22. Wrap the results with `list()` to display them.
 
 **Example:**
 ```
 apply(add, 5, 3) = 8
 apply(multiply, 5, 3) = 15
-map(square, [1, 2, 3]) = [1, 4, 9]
+list(map(square, [1, 2, 3])) = [1, 4, 9]
+list(filter(is_even, [1, 2, 3, 4])) = [2, 4]
 ```
 
 **Concepts:** Higher-order functions, callbacks, functional programming
@@ -182,17 +186,18 @@ map(square, [1, 2, 3]) = [1, 4, 9]
 **Write a program that:**
 - Defines recursive function
 - Handles base case and recursive case
-- Calculates factorial or similar
-- Shows recursive calls
+- Calculates factorial for nonnegative integers, returning `1` for `0` and raising `ValueError` for negative input
+- Shows the chain of recursive calls for a small input as in the lecture
 
 **Example:**
 ```
 factorial(5) = 120
-fibonacci(6) = 8
-countdown(3): 3, 2, 1, Done!
+factorial(0) = 1
 ```
 
 **Concepts:** Recursion, base case, recursive case
+
+For another practice problem, use base values `0` and `1` for `fibonacci(0)` and `fibonacci(1)`, then add the preceding two terms for later positions. Expect `fibonacci(6) == 8`.
 
 ---
 

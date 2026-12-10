@@ -1,4 +1,4 @@
-# Topic 5: Type Conversion - Elaborate Examples
+# Topic 6: Type Conversion - Elaborate Examples
 # Each example demonstrates real-world conversions between types
 
 # ============================================================================
@@ -473,16 +473,10 @@ print("-" * 50)
 messy_input = "  42  "
 print(f"Messy input: '{messy_input}'")
 
-# Try to convert without cleaning
-try:
-    num = int(messy_input)  # Might fail depending on spaces
-    print(f"Direct conversion worked: {num}")
-except ValueError:
-    print("Direct conversion failed")
-    # Clean then convert
-    clean = messy_input.strip()
-    num = int(clean)
-    print(f"After strip(): '{clean}' → {num}")
+# int() accepts surrounding whitespace. Use strip() if you also need clean text.
+print(f"Direct conversion: {int(messy_input)}")
+clean_text = messy_input.strip()
+print(f"After strip(): {clean_text!r} converts to {int(clean_text)}")
 
 print()
 

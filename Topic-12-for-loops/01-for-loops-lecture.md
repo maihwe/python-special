@@ -6,6 +6,52 @@
 
 ---
 
+## Worked lesson
+
+### Iterate over pairs and keep track of positions
+
+A report pairs each day's label with its minutes and accumulates a total. `zip` supplies one pair from the two lists at a time. `enumerate` supplies a row number along with each pair.
+
+```python
+days = ["Mon", "Tue", "Wed"]
+minutes_by_day = [25, 0, 40]
+paired_days = zip(days, minutes_by_day, strict=True)
+total = 0
+
+for row_number, (day, minutes) in enumerate(paired_days, start=1):
+    print(f"{row_number}. {day}: {minutes} min")
+    total += minutes
+
+print(f"Total: {total} min")
+```
+
+```text
+1. Mon: 25 min
+2. Tue: 0 min
+3. Wed: 40 min
+Total: 65 min
+```
+
+The first item from `enumerate` is `(1, ("Mon", 25))`, which the loop target unpacks into three names. The total is `25` after Mon, stays `25` after Tue, and becomes `65` after Wed. By default `zip` stops as soon as the shortest input runs out. `strict=True`, available since Python 3.10, raises `ValueError` when iteration detects different lengths. It can yield the matching pairs before discovering the mismatch, so check lengths up front if an action must wait until all rows are known to match.
+
+### Distinguish a reusable iterable from a consumed iterator
+
+```python
+days = ["Mon", "Tue"]
+numbered = enumerate(days, start=1)
+
+print(list(numbered))              # [(1, 'Mon'), (2, 'Tue')]
+print(list(numbered))              # []
+print(list(enumerate(days, 1)))    # [(1, 'Mon'), (2, 'Tue')]
+print(list(range(5, 0, -2)))       # [5, 3, 1]
+```
+
+`list(numbered)` consumes the iterator. Calling `enumerate` again starts a fresh iterator over `days`. A list and a `range` can each supply a fresh iterator on every loop. A negative step in `range` moves downward and the stop is still excluded. `range(5, 0)` has no items because its default step moves up.
+
+**Check your understanding.** Which loop header fits a task that needs each reading and no row number? Use `for reading in readings:`. Use `enumerate` for both positions and values, and `zip` for paired inputs. Apply the distinction to [the iteration and two-list exercises](03-for-loops-exercises.md).
+
+---
+
 ## Why This Matters - The Real Problems
 
 Many programs need to process collections:

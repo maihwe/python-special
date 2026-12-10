@@ -4,14 +4,16 @@
 
 These exercises build from simple calculations to complex real-world scenarios. Each exercise reinforces arithmetic operators, order of operations, and practical problem-solving with math.
 
+Use the [carton walkthrough](01-arithmetic-lecture.md#worked-lesson) for quotient and remainder. [Examples 12–14 and 20–22](02-arithmetic-examples.py) show the temperature, average, compound interest, loan, BMI, and tip calculations with known inputs.
+
 ---
 
 ## Exercise 1: Simple Arithmetic
 
 **Write a program that:**
-- Asks user for two numbers
+- Asks for two integers, with a nonzero second number
 - Performs all basic operations (+, -, *, /)
-- Displays all results
+- Displays all results, formatting division to three decimal places
 
 **Example interaction:**
 ```
@@ -20,7 +22,7 @@ Second number: 3
 10 + 3 = 13
 10 - 3 = 7
 10 * 3 = 30
-10 / 3 = 3.333...
+10 / 3 = 3.333
 ```
 
 **Concepts:** Basic operators, multiple operations
@@ -64,7 +66,7 @@ Enter a number: 24
 24 is EVEN
 ```
 
-**Concepts:** Modulo operator, conditional logic
+`n % 2` is the arithmetic result. Use `if`/`else` for the text label after [If/Else](../Topic-09-if-else/01-if-else-lecture.md), or follow the preview in Example 4 of the companion script.
 
 ---
 
@@ -91,9 +93,9 @@ Fahrenheit: 32.0
 ## Exercise 5: Average Calculator
 
 **Write a program that:**
-- Asks for multiple test scores
-- Calculates the average
-- Determines if passing (>= 70)
+- Asks for three test scores
+- Adds the scores and divides by three
+- Displays the average to two decimal places
 
 **Example interaction:**
 ```
@@ -101,10 +103,11 @@ Test 1: 85
 Test 2: 92
 Test 3: 78
 Average: 85.00
-Status: PASS
 ```
 
 **Concepts:** Sum and division, averaging
+
+After [Comparisons](../Topic-08-comparison/01-comparisons-lecture.md), check whether the average is at least `70`. With branches, display `Status: PASS` or `Status: FAIL`.
 
 ---
 
@@ -132,8 +135,8 @@ Final price: $40.00
 
 **Write a program that:**
 - Asks for principal, interest rate, and years
-- Calculates final amount using: A = P(1 + r)^t
-- Displays interest earned
+- Converts the interest percentage to a decimal rate and calculates `principal * (1 + rate) ** years`
+- Displays the final amount and interest earned, each to two decimal places
 
 **Example interaction:**
 ```
@@ -151,19 +154,17 @@ Interest earned: $628.89
 ## Exercise 8: BMI Calculator
 
 **Write a program that:**
-- Asks for weight (kg) and height (m)
-- Calculates BMI (weight / height²)
-- Categorizes: underweight, normal, overweight, obese
+- Asks for weight in kilograms and a positive height in meters
+- Calculates `weight / height ** 2` and displays it to one decimal place
 
 **Example interaction:**
 ```
 Weight (kg): 70
 Height (m): 1.75
 BMI: 22.9
-Category: Normal weight
 ```
 
-**Concepts:** Power operator, conditional categories
+After [If/Else](../Topic-09-if-else/01-if-else-lecture.md), add the categories shown in Example 21. Use the unrounded BMI. Values below `18.5` are `Underweight`, values from `18.5` to below `25` are `Normal`, values from `25` to below `30` are `Overweight`, and values of `30` or more are `Obese`.
 
 ---
 
@@ -173,7 +174,7 @@ Category: Normal weight
 - Asks for bill amount
 - Asks for tip percentage
 - Calculates tip and total
-- Shows results for different tip percentages
+- Repeats the same calculation for `15`, `18`, `20`, and `25` percent. Use separate calculations or, after [For Loops](../Topic-12-for-loops/01-for-loops-lecture.md), loop over the four percentages.
 
 **Example interaction:**
 ```
@@ -196,8 +197,8 @@ Other options:
 ## Exercise 10: Complex Calculation - Loan Payment
 
 **Write a comprehensive program that:**
-- Asks for loan amount, annual interest rate, and years
-- Calculates total interest (simple interest: I = P × r × t)
+- Asks for a loan amount, annual interest percentage, and a positive number of years
+- Divides the percentage by 100 and multiplies principal, decimal annual rate, and years to get simple interest
 - Calculates total to pay
 - Calculates monthly payment
 - Displays full breakdown
@@ -219,16 +220,16 @@ Monthly payment: $216.67
 ## Challenge Exercises (Optional)
 
 ### Challenge 1: Quadratic Formula
-Calculate solutions to ax² + bx + c = 0 using the quadratic formula.
+Calculate the real roots of `ax² + bx + c = 0` for coefficients with `a != 0` and `b**2 - 4*a*c >= 0`. Let `root` be the square root of the discriminant. Compute `(-b + root) / (2*a)` and `(-b - root) / (2*a)`. With `a = 1`, `b = -5`, and `c = 6`, the roots are `3` and `2`.
 
 ### Challenge 2: Fibonacci Sequence
-Calculate the nth Fibonacci number using exponents and formulas.
+For an integer `n` from `0` to `20`, let `phi = (1 + 5 ** 0.5) / 2` and estimate the nth Fibonacci number with `round(phi ** n / 5 ** 0.5)`. Check that positions `0`, `1`, and `6` produce `0`, `1`, and `8`. This approximation gives those results and works over the stated range.
 
 ### Challenge 3: Distance Calculator
 Calculate distance between two points using Pythagorean theorem.
 
 ### Challenge 4: Loan Amortization
-Calculate monthly payment breakdown (principal vs interest) over time.
+After [While Loops](../Topic-11-while-loops/01-while-loops-lecture.md), split each payment into interest and principal. Start with `1200`, a monthly rate of `0.01`, and a payment of `110`. The first interest charge is `12`, so the first payment reduces the balance by `98`. Each month cap the payment at balance plus interest, then stop when the balance reaches zero. Specify how you round to cents.
 
 ---
 
